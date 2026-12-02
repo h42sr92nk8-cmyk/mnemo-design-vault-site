@@ -58,6 +58,13 @@
 
   <section class="tour" id="film" aria-label="Mnemo 操作展示" tabindex="-1">
     <div class="tour-pin" id="tour-pin">
+      <div class="source-picker" role="group" aria-label="切換示範來源">
+        <button type="button" data-source="image" aria-pressed="true"><img src="./assets/signal.webp" alt=""><span>網頁原圖</span></button>
+        <button type="button" data-source="video" aria-pressed="false"><img src="./assets/phase-poster.webp" alt=""><span>影片連結</span></button>
+        <button type="button" data-source="audio" aria-pressed="false"><span class="picker-symbol wave-symbol" aria-hidden="true">▂▅▃▆▂</span><span>系統聲音</span></button>
+        <button type="button" data-source="text" aria-pressed="false"><span class="picker-symbol" aria-hidden="true">Aa</span><span>剪貼板</span></button>
+        <button type="button" data-source="file" aria-pressed="false"><img src="./assets/knot.webp" alt=""><span>本機檔案</span></button>
+      </div>
       <div class="theater" id="theater" role="img" aria-label="玻璃球從網頁收下原圖，素材進到 Mnemo，由 Agent 分類，再交給外部 Agent 使用。">
         <div class="world" id="world" data-scene="source" data-kind="image" aria-hidden="true">
           <div class="desktop-wallpaper"></div>
@@ -159,19 +166,9 @@
     </div>
   </section>
 
-  <section class="other-sources" aria-labelledby="source-title">
-    <div class="page-wrap source-wrap">
-      <div><h2 id="source-title">換個來源試試。</h2><p>選一種來源重看採集。接著往下滑，分類和協作會沿用你選的素材。</p></div>
-      <div class="source-picker" role="group" aria-label="切換示範來源">
-        <button type="button" data-source="image" aria-pressed="true"><img src="./assets/signal.webp" alt=""><span>網頁原圖</span></button>
-        <button type="button" data-source="video" aria-pressed="false"><img src="./assets/phase-poster.webp" alt=""><span>影片連結</span></button>
-        <button type="button" data-source="audio" aria-pressed="false"><span class="picker-symbol wave-symbol" aria-hidden="true">▂▅▃▆▂</span><span>系統聲音</span></button>
-        <button type="button" data-source="text" aria-pressed="false"><span class="picker-symbol" aria-hidden="true">Aa</span><span>剪貼板</span></button>
-        <button type="button" data-source="file" aria-pressed="false"><img src="./assets/knot.webp" alt=""><span>本機檔案</span></button>
-      </div>
-      <details id="technical" class="technical"><summary>查看 Agent 協作指令</summary><pre id="command"></pre></details>
-    </div>
-  </section>
+  <div class="tour-technical">
+    <details id="technical" class="technical page-wrap"><summary>查看 Agent 協作指令</summary><pre id="command"></pre></details>
+  </div>
 
   <section class="native-details" id="native" aria-label="桌面程式特性">
     <dl class="native-facts page-wrap">

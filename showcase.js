@@ -5,6 +5,7 @@ const duration = 19.6;
 const world = $("world");
 const theater = $("theater");
 const tour = $("film");
+const tourPin = $("tour-pin");
 const film = $("source-film");
 const media = matchMedia("(prefers-reduced-motion: reduce)");
 const projectTag = mnemoText("展覽提案");
@@ -85,6 +86,8 @@ const chapters = {
 };
 const chapterIds = Object.keys(chapters);
 const chapterClips = chapterIds.map(id => buildClip(chapters[id].pace));
+const fullClip = buildClip(chapterIds.flatMap(id => chapters[id].pace));
+const lastChapter = chapterClips.length - 1;
 const chapterMarkers = chapterIds.map($);
 const chapterLinks = [...document.querySelectorAll(".site-bar [data-jump]")];
 const captions = [
@@ -140,6 +143,7 @@ let playbackFrame = 0;
 let scrollFrame = 0;
 let requestedChapter = -1;
 let presentedChapter = -1;
+let sourcePlayback = false;
 let reduced = media.matches;
 let motionChosen = false;
 let currentCue = -1;
@@ -266,6 +270,7 @@ function displaySource(kind) {
   $("source-image").hidden = !imageOnly;
   if (imageOnly) $("source-image").src = "./assets/" + selected.file;
   film.hidden = kind !== "video";
+  if (kind === "video") film.currentTime = 0;
   $("source-wave").hidden = kind !== "audio";
   $("source-note").hidden = kind !== "text";
   for (const stem of ["new","inspect","project","flight"]) {
@@ -520,20 +525,20 @@ function playFrame(now) {
   }
 }
 
-function startClip(index) {
+function startClip(index, clip = chapterClips[index]) {
   if (reduced) {
     showResult(index);
     return;
   }
   presentedChapter = index;
-  activeClip = { ...chapterClips[index], startedAt: performance.now() };
+  activeClip = { ...clip, startedAt: performance.now() };
   setTime(activeClip.start);
   asyncClip();
   playbackFrame = requestAnimationFrame(playFrame);
 }
 
 function followScroll() {
-  if (activeClip || requestedChapter === presentedChapter) return;
+  if (sourcePlayback || activeClip || requestedChapter === presentedChapter) return;
   if (reduced || requestedChapter < presentedChapter) showResult(requestedChapter);
   else startClip(presentedChapter + 1);
 }
@@ -547,6 +552,14 @@ function scanChapterMarkers() {
   }
   while (requestedChapter >= 0 && tops[requestedChapter] > trigger + 24) {
     requestedChapter -= 1;
+  }
+  if (sourcePlayback) {
+    if (requestedChapter < 0 || tourPin.getBoundingClientRect().bottom <= 0) {
+      sourcePlayback = false;
+      stopClip();
+      showResult(requestedChapter);
+    }
+    return;
   }
   followScroll();
 }
@@ -563,6 +576,7 @@ window.addEventListener("resize",scheduleScrollScan,{passive:true});
 
 function jumpToChapter(index, focus = true) {
   stopClip();
+  sourcePlayback = false;
   requestedChapter = index;
   chapterMarkers[index].scrollIntoView({ block:"start", behavior:"instant" });
   if (focus) tour.focus({preventScroll:true});
@@ -578,8 +592,13 @@ for (const control of document.querySelectorAll("[data-jump]")) {
 }
 for (const control of document.querySelectorAll("[data-source]")) {
   control.addEventListener("click",()=>{
+    stopClip();
+    sourcePlayback = true;
+    const stageTop = tourPin.getBoundingClientRect().top;
+    if (stageTop > 1) chapterMarkers[0].scrollIntoView({ block:"start", behavior:"instant" });
+    if (stageTop < -1) chapterMarkers[lastChapter].scrollIntoView({ block:"start", behavior:"instant" });
     displaySource(control.dataset.source);
-    jumpToChapter(0);
+    startClip(lastChapter, fullClip);
   });
 }
 
@@ -589,7 +608,7 @@ function applyMotion() {
   $("motion").textContent = mnemoText(reduced ? "恢復動態" : "減少動態");
   if (reduced) {
     stopClip();
-    showResult(requestedChapter);
+    showResult(sourcePlayback ? lastChapter : requestedChapter);
   }
   geometry();
 }

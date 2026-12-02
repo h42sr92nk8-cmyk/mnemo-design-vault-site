@@ -69,7 +69,16 @@ h1 span { font-weight: 700; }
 .intro-jump i { width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
 .tour { --stage-height:100svh; position:relative; background:var(--frame); }
 .tour:focus { outline:none; }
-.tour-pin { position:sticky; top:0; height:var(--stage-height); z-index:1; }
+.tour-pin { --source-rail-width:clamp(96px,9.4vw,128px); position:sticky; top:0; height:var(--stage-height); z-index:1; display:grid; grid-template-columns:var(--source-rail-width) minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+.source-picker { display:grid; grid-template-columns:minmax(0,1fr); align-content:safe center; gap:clamp(5px,1svh,10px); padding:clamp(8px,1vw,13px); overflow:auto; background:#211e1a; color:#f4efe8; border-inline-end:1px solid #ffffff24; }
+.source-picker button { min-width:0; min-height:44px; padding:4px; display:grid; gap:4px; border:1px solid #ffffff2b; border-radius:8px; background:#2b2723; font-size:12px; line-height:1.2; font-weight:650; }
+.source-picker button[aria-pressed=true] { border-color:#78bfff; background:#302d2c; }
+.source-picker button:hover:not([aria-pressed=true]) { border-color:#c4bcb0; }
+.source-picker button:focus-visible { outline-color:#78bfff; outline-offset:2px; }
+.source-picker button img,.picker-symbol { width:100%; height:clamp(28px,6.5svh,64px); display:grid; place-items:center; border-radius:4px; background:#3a342e; color:#e4dbd1; object-fit:cover; object-position:50% 32%; }
+.source-picker button > span:last-child { padding-block:2px; overflow-wrap:anywhere; }
+.picker-symbol { font-size:clamp(15px,1.9vw,26px); }
+.wave-symbol { font-family:var(--mono); }
 .tour-nodes { position:relative; margin-top:calc(-1 * var(--stage-height)); pointer-events:none; }
 .tour-node { height:clamp(420px,64svh,670px); }
 .tour-node:last-child { height:calc(var(--stage-height) + clamp(440px,76svh,800px)); }
@@ -206,25 +215,14 @@ h1 span { font-weight: 700; }
 #orb-wave { height:28px; width:64%; gap:1.1px; color:#ff8982; filter:drop-shadow(0 0 4px #f66f6ab8); opacity:0; }
 .world[data-beat="recording"][data-live=true] .waveform i { animation: pulse-wave .55s var(--delay) ease-in-out infinite alternate; }
 @keyframes pulse-wave { from { transform:scaleY(.43); } to { transform:scaleY(1); } }
-.caption-wrap { position:absolute; inset:auto 0 0; padding:55px 0 clamp(61px,9svh,100px); background:linear-gradient(transparent,#171411ee 85%); color:#f4efe8; pointer-events:none; }
+.caption-wrap { position:absolute; inset:auto 0 0 var(--source-rail-width); padding:55px 0 clamp(61px,9svh,100px); background:linear-gradient(transparent,#171411ee 85%); color:#f4efe8; pointer-events:none; }
 .caption { line-height:1.45; }
 .caption h2 { font-size:clamp(25px,3.1vw,44px); font-weight:680; line-height:1.15; letter-spacing:-.055em; }
 .caption p { margin-top:6px; max-width:34em; font-size:clamp(14px,1.3vw,18px); color:#e4dbd1; }
 .motion-button { position:absolute; z-index:1; top:clamp(13px,2.2vw,30px); right:clamp(14px,3.2vw,45px); min-height:34px; padding:5px 11px; background:#211d1bdc; border:1px solid #b5a8a080; color:#f4efe8; border-radius:20px; white-space:nowrap; font-size:13px; }
 .motion-button:hover,.motion-button[aria-pressed=true] { background:#342e2a; }
-.other-sources { border-top:1px solid var(--line); background:var(--surface); }
-.source-wrap { padding-block:clamp(37px,6vw,78px); }
-.source-wrap h2 { font-size:clamp(29px,4vw,56px); letter-spacing:-.065em; line-height:1.16; margin-bottom:9px; }
-.source-wrap div > p { font-size:16px; color:var(--muted); line-height:1.65; }
-.source-picker { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:20px; }
-.source-picker button { padding:5px; display:grid; gap:6px; background:var(--canvas); border:1px solid var(--line); border-radius:10px; min-width:0; font-size:14px; }
-.source-picker button[aria-pressed=true] { border-color:var(--accent); }
-.source-picker button:hover { border-color:var(--muted); }
-.source-picker button img,.picker-symbol { width:100%; height:clamp(48px,9vw,116px); display:grid; place-items:center; border-radius:6px; background:var(--raised); object-fit:cover; object-position:50% 32%; }
-.source-picker button > span:last-child { padding:4px 0; font-weight:600; }
-.picker-symbol { font-size:clamp(21px,4vw,42px); color:var(--muted); }
-.wave-symbol { font-family:var(--mono); }
-.technical { margin-top:20px; font-size:14px; color:var(--muted); }
+.tour-technical { border-top:1px solid var(--line); background:var(--surface); padding-block:clamp(18px,3vw,36px); }
+.technical { font-size:14px; color:var(--muted); }
 .technical summary { cursor:pointer; width:fit-content; padding:4px 0; }
 .technical pre { margin:6px 0 0; padding:10px 13px; border:1px solid var(--line); border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--canvas); color:var(--ink); font:13px/1.7 var(--mono); }
 .native-details { border-top:1px solid var(--line); }
@@ -283,14 +281,19 @@ html[data-reduced="true"] .waveform i { animation:none!important; }
   .intro-actions { margin-top:9px; }
   .native-facts { grid-template-columns:1fr; gap:18px; }
   .setup-paths { grid-template-columns:1fr; }
+  .tour-pin { --source-rail-width:70px; }
   .caption-wrap { padding-top:34px; }
-  .source-picker { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
-  .source-picker button { font-size:13px; }
+  .source-picker { align-content:start; padding:12px 5px; }
+  .source-picker button { padding:3px; font-size:11px; }
+  .source-picker button img,.picker-symbol { height:clamp(26px,5.3svh,43px); }
   .footer-row { min-height:57px; gap:7px; font-size:11px; }
   html:lang(en) .intro h1 { font-size:clamp(33px,8.2vw,52px); letter-spacing:-.065em; }
   html:lang(en) .site-bar nav { font-size:11px; gap:7px; }
 }
 @media(max-height:540px) {
+  .source-picker { gap:4px; padding-block:6px; }
+  .source-picker button { gap:2px; }
+  .source-picker button img,.picker-symbol { height:clamp(15px,4.7svh,25px); }
   .caption-wrap { padding-block:25px 28px; }
   .caption h2 { font-size:22px; }
   .caption p { font-size:14px; }

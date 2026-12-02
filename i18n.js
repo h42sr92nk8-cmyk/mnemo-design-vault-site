@@ -85,8 +85,6 @@ const mnemoText = (() => {
     "減少動態": ["减少动态效果", "Reduce motion"],
     "恢復動態": ["恢复动态效果", "Restore motion"],
     "在作品頁找到想收藏的圖，讓玻璃球跟著游標。": ["在作品页找到想收藏的图，让玻璃球跟着光标。", "Find an image you want to keep and move the glass orb toward it."],
-    "換個來源試試。": ["换个来源试试。", "Try another source."],
-    "選一種來源重看採集。接著往下滑，分類和協作會沿用你選的素材。": ["选择一种来源重看采集。接着往下滑，分类与协作会沿用你选的素材。", "Choose a source to replay capture. Keep scrolling to see how agents work with that same asset."],
     "切換示範來源": ["切换演示来源", "Choose a demo source"],
     "影片連結": ["视频链接", "Video link"],
     "系統聲音": ["系统声音", "Desktop audio"],
