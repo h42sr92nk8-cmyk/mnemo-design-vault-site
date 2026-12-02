@@ -6,6 +6,7 @@ The website demonstrates the workflow. The CLI operates the installed vault on t
 
 ## Agent integration
 
+- [Windows release](https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/latest) contains the Windows x64 base ZIP, matching source ZIP and SHA-256 checksums.
 - [Agent quickstart](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/agent-quickstart.md): CLI discovery, vault paths, search, original-file paths and revision-aware writes.
 - [Copy the Agent setup](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/#agent-setup): Copy a prompt or PowerShell connection check for the local installation.
 - [GitHub repository](https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site): Public documentation and animated demo sources.

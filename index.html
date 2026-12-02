@@ -9,11 +9,14 @@
   <meta property="og:title" content="Mnemo Design Vault｜Windows 本機設計素材庫">
   <meta property="og:description" content="看無界抓與 Agent 協作的操作展示，複製指令接上本機素材庫。">
   <meta property="og:url" content="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/">
+  <meta property="og:image" content="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/mnemo-logo.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/">
+  <link rel="icon" type="image/png" href="./mnemo-logo.png">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="Mnemo Agent 文件索引">
   <title>Mnemo Design Vault｜操作展示與 Agent 接入</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./i18n.js" defer></script>
   <script src="./showcase.js" defer></script>
   <script src="./agent-setup.js" defer></script>
   <script type="application/ld+json">
@@ -25,6 +28,7 @@
       "operatingSystem": "Windows",
       "applicationCategory": "DesignApplication",
       "url": "https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/",
+      "downloadUrl": "https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/latest/download/Mnemo-Windows-x64-base.zip",
       "license": "https://www.mozilla.org/en-US/MPL/2.0/"
     }
   </script>
@@ -33,7 +37,7 @@
 <a class="skip" href="#capture" data-jump="capture">跳到操作展示</a>
 <header class="site-header">
   <div class="page-wrap site-bar">
-    <a class="wordmark" href="#top"><span class="brand-orb" aria-hidden="true"></span><b>Mnemo</b><span>Design Vault</span></a>
+    <a class="wordmark" href="#top"><img class="brand-logo" src="./mnemo-logo.png" width="28" height="28" alt=""><b>Mnemo</b><span>Design Vault</span></a>
     <nav aria-label="核心功能">
       <a href="#capture" data-jump="capture">無界抓</a><a href="#classify" data-jump="classify">Agent 分類</a><a href="#collaborate" data-jump="collaborate">Agent 協作</a>
     </nav>
@@ -43,9 +47,10 @@
 <main id="top">
   <section class="intro page-wrap" aria-labelledby="title">
     <p class="product-type">Windows 本機設計素材庫</p>
-    <h1 id="title">看到就抓。<span>讓 Agent 接手。</span></h1>
+    <h1 id="title">看到就抓。 <span>讓 Agent 接手。</span></h1>
     <p class="intro-description">從正在看的畫面收下靈感，讓 Agent 分類，再從你的工作台找回同一份原檔。</p>
     <div class="intro-actions">
+      <a class="intro-download" href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/latest/download/Mnemo-Windows-x64-base.zip">下載 Windows x64</a>
       <a class="intro-jump" href="#capture" data-jump="capture">向下看操作<i aria-hidden="true"></i></a>
       <a class="intro-setup" href="#agent-setup">Agent 接入</a>
     </div>
@@ -204,7 +209,7 @@
             <label for="setup-cli">mnemo.exe 路徑 <input id="setup-cli" type="text" placeholder="D:\Apps\Mnemo\mnemo.exe" spellcheck="false"></label>
             <label for="setup-vault">素材庫路徑 <input id="setup-vault" type="text" placeholder="D:\DesignVault" spellcheck="false"></label>
           </div>
-          <p>留空會從 PATH 或當前安裝目錄尋找 CLI，並讀取環境變數或預設素材庫。</p>
+          <p>留空會從 PATH 或安裝目錄尋找 CLI，並使用目前設定的素材庫。</p>
         </details>
         <details class="setup-details" id="setup-preview">
           <summary>預覽要複製的內容</summary>
@@ -215,7 +220,10 @@
     </div>
   </section>
 </main>
-<footer class="site-footer"><div class="page-wrap footer-row"><a class="wordmark" href="#top"><span class="brand-orb" aria-hidden="true"></span><b>Mnemo</b></a><span>Windows · MPL-2.0</span><div class="footer-links"><a href="./llms.txt">Agent 文件索引</a><a href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site">GitHub</a></div></div></footer>
+<footer class="site-footer">
+  <div class="page-wrap footer-row"><a class="wordmark" href="#top"><img class="brand-logo" src="./mnemo-logo.png" width="20" height="20" alt=""><b>Mnemo</b></a><span>Windows · MPL-2.0</span><div class="footer-links"><a href="./llms.txt">Agent 文件索引</a><a href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site">GitHub</a></div></div>
+  <p class="page-wrap site-thanks">感謝你使用我們的工具，這是我們的榮幸。</p>
+</footer>
 <noscript><p class="no-script">啟用 JavaScript 以播放互動展示。</p></noscript>
 </body>
 </html>

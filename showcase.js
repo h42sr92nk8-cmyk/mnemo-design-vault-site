@@ -7,6 +7,7 @@ const theater = $("theater");
 const tour = $("film");
 const film = $("source-film");
 const media = matchMedia("(prefers-reduced-motion: reduce)");
+const projectTag = mnemoText("展覽提案");
 
 const assets = {
   image: {
@@ -255,7 +256,9 @@ document.addEventListener("visibilitychange", asyncClip);
 
 function displaySource(kind) {
   source = kind;
-  selected = assets[kind];
+  selected = Object.fromEntries(Object.entries(assets[kind]).map(([key, value]) => [
+    key, Array.isArray(value) ? value.map(label => mnemoText(label)) : mnemoText(value)
+  ]));
   world.dataset.kind = kind;
   world.style.setProperty("--asset-tint",selected.tint);
   fields.forEach((nodes,key)=>nodes.forEach(node=>{node.textContent=selected[key];}));
@@ -274,11 +277,11 @@ function displaySource(kind) {
   $("gallery-meta").textContent = selected.provenance;
   $("inspect-kind").textContent = selected.provenance;
   $("confirm-label").textContent = selected.confirm;
-  $("agent-path").textContent = "取得「" + selected.title + "」的本機原檔";
+  $("agent-path").textContent = mnemoText("取得「{title}」的本機原檔", { title: selected.title });
   $("command").textContent = [
     '$asset = (mnemo search "'+selected.title+'" --tag "'+selected.tags[0]+'" --json | ConvertFrom-Json).data.items[0]',
     'mnemo export-path $asset.id --json',
-    'mnemo tag $asset.id --add "展覽提案" --revision $asset.revision --request-id "tag-exhibition-01" --json'
+    'mnemo tag $asset.id --add "'+projectTag+'" --revision $asset.revision --request-id "tag-exhibition-01" --json'
   ].join("\n");
   for (const button of document.querySelectorAll("[data-source]")) {
     button.setAttribute("aria-pressed",String(button.dataset.source === source));
@@ -293,9 +296,9 @@ function metadata(phase,project) {
   const key = phase + "/" + source;
   if (shownMetadata !== key) {
     shownMetadata = key;
-    $("category-path").textContent = phase === "classified" ? selected.category : "尚未分類";
-    $("asset-note").textContent = phase === "classified" ? selected.note : "等待整理";
-    $("class-job").textContent = phase === "classified" ? "已寫回" : phase === "analyzing" ? "正在分類…" : "";
+    $("category-path").textContent = phase === "classified" ? selected.category : mnemoText("尚未分類");
+    $("asset-note").textContent = phase === "classified" ? selected.note : mnemoText("等待整理");
+    $("class-job").textContent = mnemoText(phase === "classified" ? "已寫回" : phase === "analyzing" ? "正在分類…" : "");
     $("tags").replaceChildren();
     if (phase === "classified") {
       for (const label of selected.tags) {
@@ -307,7 +310,7 @@ function metadata(phase,project) {
   }
   if (shownProject !== project) {
     shownProject = project;
-    $("gallery-search").textContent = project ? "#展覽提案" : "搜尋標題、作者或標籤⋯";
+    $("gallery-search").textContent = project ? "#" + projectTag : mnemoText("搜尋標題、作者或標籤⋯");
   }
 }
 
@@ -448,9 +451,11 @@ function renderCue(index) {
   if (currentCue === index) return;
   currentCue = index;
   const [,chapter,body] = captions[index];
-  $("caption-title").textContent = chapters[chapter].name;
-  $("caption-copy").textContent = selected[body] || body;
-  theater.setAttribute("aria-label", chapters[chapter].name + "。"+(selected[body] || body));
+  const title = mnemoText(chapters[chapter].name);
+  const description = selected[body] || mnemoText(body);
+  $("caption-title").textContent = title;
+  $("caption-copy").textContent = description;
+  theater.setAttribute("aria-label", title + " · " + description);
   for (const link of chapterLinks) {
     if (link.dataset.jump === chapter) link.setAttribute("aria-current","location");
     else link.removeAttribute("aria-current");
@@ -581,7 +586,7 @@ for (const control of document.querySelectorAll("[data-source]")) {
 function applyMotion() {
   document.documentElement.dataset.reduced = String(reduced);
   $("motion").setAttribute("aria-pressed",String(reduced));
-  $("motion").textContent = reduced ? "恢復動態" : "減少動態";
+  $("motion").textContent = mnemoText(reduced ? "恢復動態" : "減少動態");
   if (reduced) {
     stopClip();
     showResult(requestedChapter);
@@ -601,11 +606,11 @@ $("theme").addEventListener("click",()=>{
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   const button = $("theme");
   button.setAttribute("aria-pressed",String(dark));
-  button.setAttribute("aria-label",dark ? "切換紙白" : "切換暗房");
-  button.lastElementChild.textContent = dark ? "紙白" : "暗房";
+  button.setAttribute("aria-label", mnemoText(dark ? "切換紙白" : "切換暗房"));
+  button.lastElementChild.textContent = mnemoText(dark ? "紙白" : "暗房");
   document.querySelector('meta[name="theme-color"]').content = dark ? "#171411" : "#ffffff";
 });
-$("theme").setAttribute("aria-label","切換暗房");
+$("theme").setAttribute("aria-label", mnemoText("切換暗房"));
 displaySource("image");
 applyMotion();
 const linkedChapter = chapterIds.indexOf(location.hash.slice(1));

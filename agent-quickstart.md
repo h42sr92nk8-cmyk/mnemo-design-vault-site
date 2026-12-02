@@ -5,7 +5,7 @@ Mnemo Design Vault is a Windows local-first design asset manager with browser ca
 ## 在 Windows 接入
 
 1. 在 [接入區](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/#agent-setup) 點「複製 Agent 配置」，貼進能執行本機命令的 Agent。若 CLI 不在 PATH，請指定已安裝的 `mnemo.exe` 完整路徑。
-2. 以使用者指定的素材庫為準。CLI 的路徑優先順序為 `--vault PATH`、`MNEMO_VAULT_DIR`、`%LOCALAPPDATA%\MnemoDesignVault\vault`。現有素材庫的根目錄有 `vault.json`。
+2. 以使用者指定的素材庫為準。CLI 的路徑優先順序為 `--vault PATH`、`MNEMO_VAULT_DIR`、桌面在 `launcher.json` 選定的素材庫、`%LOCALAPPDATA%\MnemoDesignVault\vault`。現有素材庫的根目錄有 `vault.json`。
 3. 先讀 `mnemo schema --json`，再對現有庫執行 `doctor --json`。`schema` 提供所裝版本的命令、參數與錯誤碼。也可從接入區複製 PowerShell 檢查指令。
 
 ## 常用指令

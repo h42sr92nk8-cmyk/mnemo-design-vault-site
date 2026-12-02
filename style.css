@@ -49,9 +49,8 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .site-bar { min-height: 62px; display: flex; align-items: center; gap: 28px; }
 .wordmark { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .wordmark b { font-size: 20px; letter-spacing: -.055em; }
-.wordmark > span:last-child:not(.brand-orb) { margin-left: 3px; border-left: 1px solid var(--line); padding-left: 10px; font-size: 13px; color: var(--muted); }
-.brand-orb { position: relative; width: 23px; height: 23px; border-radius: 50%; border: 1px solid #9d9fa8; background: radial-gradient(ellipse at 29% 22%,#ffffff 1%,transparent 38%), radial-gradient(ellipse at 68% 80%,#f4f7ff 0%,#bdc8d8 25%,transparent 45%),radial-gradient(circle,#e9edf2a6 49%,#768195b0 81%,#f7f9fc 91%); box-shadow: 0 2px 5px #25314735,inset 0 1px 2px #fff; }
-.brand-orb::after { content:""; position:absolute; inset:2px 3px 10px 2px; border-radius:50%; border-top:1px solid white; transform:rotate(-27deg); }
+.wordmark > span { margin-left: 3px; border-left: 1px solid var(--line); padding-left: 10px; font-size: 13px; color: var(--muted); }
+.brand-logo { display:block; flex:none; }
 .site-bar nav { display: flex; gap: clamp(12px,2.4vw,36px); margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 570; white-space: nowrap; }
 .site-bar nav a { padding-block: 10px; }
 .site-bar nav a[aria-current] { color: var(--ink); }
@@ -63,7 +62,9 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 h1 { font-size: clamp(49px,5.65vw,80px); font-weight: 760; line-height: 1.12; letter-spacing: -.085em; margin: 11px 0 14px; text-wrap: balance; }
 h1 span { font-weight: 700; }
 .intro-description { font-size: clamp(16px,1.3vw,19px); color: var(--muted); line-height: 1.75; margin-inline: auto; max-width: 36em; }
-.intro-actions { display:flex; align-items:center; justify-content:center; gap:11px; margin-top:13px; }
+.intro-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 11px; margin-top:13px; }
+.intro-download { display:inline-flex; align-items:center; min-height:40px; padding:6px 14px; border-radius:24px; background:var(--inverse); color:var(--on-inverse); font-size:14px; font-weight:650; }
+.intro-download:hover { opacity:.85; }
 .intro-jump,.intro-setup { display:inline-flex; align-items:center; gap:9px; min-height:40px; padding:5px 9px; font-size:14px; font-weight:600; color:var(--muted); }
 .intro-jump i { width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
 .tour { --stage-height:100svh; position:relative; background:var(--frame); }
@@ -253,9 +254,9 @@ h1 span { font-weight: 700; }
 .site-footer { border-top:1px solid var(--line); }
 .footer-row { min-height:60px; display:flex; align-items:center; flex-wrap:wrap; gap:8px 17px; color:var(--muted); font-size:13px; }
 .footer-row .wordmark b { font-size:17px; color:var(--ink); }
-.footer-row .brand-orb { width:18px; height:18px; }
 .footer-links { margin-left:auto; display:flex; flex-wrap:wrap; gap:7px 15px; }
 .footer-links a:hover { color:var(--accent); }
+.site-thanks { padding-bottom:20px; color:var(--muted); font-size:13px; line-height:1.6; }
 .no-script { padding:12px; background:var(--surface); color:var(--ink); }
 html[data-reduced="true"] { scroll-behavior:auto; }
 html[data-reduced="true"] .waveform i { animation:none!important; }
@@ -270,8 +271,8 @@ html[data-reduced="true"] .waveform i { animation:none!important; }
   .site-bar { min-height:52px; gap:10px; }
   .wordmark { gap:5px; }
   .wordmark b { font-size:18px; }
-  .wordmark > span:last-child:not(.brand-orb) { display:none; }
-  .brand-orb { width:19px; height:19px; }
+  .wordmark > span { display:none; }
+  .site-bar .brand-logo { width:22px; height:22px; }
   .site-bar nav { gap:9px; font-size:12px; letter-spacing:-.04em; }
   .theme-button { min-height:29px; padding:5px 7px; }
   .theme-button span { display:none; }
@@ -286,6 +287,8 @@ html[data-reduced="true"] .waveform i { animation:none!important; }
   .source-picker { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
   .source-picker button { font-size:13px; }
   .footer-row { min-height:57px; gap:7px; font-size:11px; }
+  html:lang(en) .intro h1 { font-size:clamp(33px,8.2vw,52px); letter-spacing:-.065em; }
+  html:lang(en) .site-bar nav { font-size:11px; gap:7px; }
 }
 @media(max-height:540px) {
   .caption-wrap { padding-block:25px 28px; }
