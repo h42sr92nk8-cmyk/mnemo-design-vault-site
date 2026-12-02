@@ -9,6 +9,17 @@ Mnemo 是 Windows 本機設計素材庫。玻璃球從目前畫面收下素材�
 - [Agent 接入指南](agent-quickstart.md) 說明可用指令、素材庫路徑及查詢方式。
 - [Agent 文件索引](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/llms.txt) 提供純文字入口。
 
+## Agent Quickstart
+
+在 GitHub 使用下方區塊右上角的複製按鈕，再貼到有本機執行權限的 Agent。
+
+```text
+請接入這台 Windows 已安裝的 Mnemo Design Vault。從 PATH 或安裝目錄找到 mnemo.exe。
+先執行 mnemo schema --json，再對我指定的既有素材庫執行 mnemo --vault PATH doctor --json。
+我若未指定路徑，優先使用 MNEMO_VAULT_DIR，再檢查 %LOCALAPPDATA%\MnemoDesignVault\vault。
+回報可用性後等我的操作指示。後續按 schema 使用 search、get 或 export-path。編輯前讀取最新 revision。
+```
+
 本倉庫收錄展示站與接入文件。[主程式倉庫（需 GitHub 存取權）](https://github.com/h42sr92nk8-cmyk/mnemo-design-vault)
 
 展示站程式碼採用 [Mozilla Public License 2.0](LICENSE)。
