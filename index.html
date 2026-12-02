@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Mnemo Design Vault 是 Windows 本機設計素材庫，支援無界抓、AI 素材分類，以及 Codex、Claude Code 和 Antigravity 的 Agent CLI。">
+  <meta name="description" content="Mnemo Design Vault 是用 Rust 原生編譯的 Windows 本機設計素材庫，支援無界抓、AI 素材分類，以及 Codex、Claude Code 和 Antigravity 的 Agent CLI。">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Mnemo Design Vault｜Windows 本機設計素材庫">
   <meta property="og:description" content="看無界抓與 Agent 協作的操作展示，複製指令接上本機素材庫。">
@@ -21,7 +21,7 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Mnemo Design Vault",
-      "description": "A local-first Windows design asset manager with browser capture, AI classification, and a JSON CLI for external agents.",
+      "description": "A native Windows design asset manager written in Rust, with browser capture, AI classification, and a standalone JSON CLI for external agents.",
       "operatingSystem": "Windows",
       "applicationCategory": "DesignApplication",
       "url": "https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/",
@@ -167,6 +167,24 @@
       <details id="technical" class="technical"><summary>查看 Agent 協作指令</summary><pre id="command"></pre></details>
     </div>
   </section>
+
+  <section class="native-details" id="native" aria-label="桌面程式特性">
+    <dl class="native-facts page-wrap">
+      <div>
+        <dt>Rust 原生編譯</dt>
+        <dd>桌面畫廊和 CLI 都編譯成 Windows 原生執行檔。</dd>
+      </div>
+      <div>
+        <dt>輕量執行</dt>
+        <dd>CLI 可獨立開庫。腳本可直接搜尋素材、取得原檔。</dd>
+      </div>
+      <div>
+        <dt>快速瀏覽與搜尋</dt>
+        <dd>畫廊用 GPU 渲染縮圖，搜尋走本機索引。</dd>
+      </div>
+    </dl>
+  </section>
+
   <section class="agent-setup" id="agent-setup" aria-labelledby="setup-title">
     <div class="page-wrap setup-wrap">
       <div class="setup-intro">

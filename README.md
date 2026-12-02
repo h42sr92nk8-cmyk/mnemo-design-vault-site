@@ -1,8 +1,8 @@
 # Mnemo Design Vault
 
-Mnemo Design Vault is a local-first design asset manager for Windows. Capture originals from the browser or desktop, let an AI agent classify references, then let Codex, Claude Code, Antigravity or a script work with the same local library through a JSON CLI.
+Mnemo Design Vault is a native Windows design asset manager written in Rust. Capture originals from the browser or desktop, let an AI agent classify references, then let Codex, Claude Code, Antigravity or a script work with the same local library through a standalone JSON CLI.
 
-Mnemo 是 Windows 本機設計素材庫。玻璃球從目前畫面收下素材，Agent 寫回分類與標籤，其他工具可以搜尋同一座庫並取得原檔路徑。
+Mnemo 是 Windows 本機設計素材庫。玻璃球從目前畫面收下素材，Agent 寫回分類與標籤，其他工具可以搜尋同一座庫並取得原檔路徑。畫廊以 GPU 渲染縮圖，搜尋使用本機索引。
 
 - [操作展示](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/) 展示無界抓、Agent 分類與跨 Agent 協作。
 - [一鍵複製 Agent 配置](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/#agent-setup) 支援自訂 CLI 與素材庫路徑。

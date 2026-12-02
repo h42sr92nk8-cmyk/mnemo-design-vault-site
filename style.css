@@ -226,6 +226,10 @@ h1 span { font-weight: 700; }
 .technical { margin-top:20px; font-size:14px; color:var(--muted); }
 .technical summary { cursor:pointer; width:fit-content; padding:4px 0; }
 .technical pre { margin:6px 0 0; padding:10px 13px; border:1px solid var(--line); border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--canvas); color:var(--ink); font:13px/1.7 var(--mono); }
+.native-details { border-top:1px solid var(--line); }
+.native-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,4vw,56px); margin-block:0; padding-block:clamp(28px,4.5vw,62px); }
+.native-facts dt { font-size:clamp(18px,2vw,23px); font-weight:670; line-height:1.3; }
+.native-facts dd { margin:7px 0 0; max-width:24em; color:var(--muted); font-size:15px; line-height:1.65; }
 .agent-setup { border-top:1px solid var(--line); scroll-margin-top:16px; }
 .setup-wrap { padding-block:clamp(42px,6.4vw,94px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(24px,5vw,70px); align-items:start; }
 .setup-intro h2 { font-size:clamp(30px,4vw,56px); letter-spacing:-.065em; line-height:1.16; margin-bottom:9px; }
@@ -276,6 +280,7 @@ html[data-reduced="true"] .waveform i { animation:none!important; }
   h1 span { display:block; }
   .intro-description { line-height:1.6; max-width:20em; }
   .intro-actions { margin-top:9px; }
+  .native-facts { grid-template-columns:1fr; gap:18px; }
   .setup-paths { grid-template-columns:1fr; }
   .caption-wrap { padding-top:34px; }
   .source-picker { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }

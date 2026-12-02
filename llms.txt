@@ -1,6 +1,6 @@
 # Mnemo Design Vault
 
-> Local-first design asset manager for Windows with browser capture, AI classification and a JSON CLI for Codex, Claude Code, Antigravity and scripts. Mnemo 是支援無界抓、AI 分類與外部 Agent 協作的 Windows 本機素材庫。
+> Native Windows design asset manager written in Rust, with browser capture, AI classification and a standalone JSON CLI for Codex, Claude Code, Antigravity and scripts. Mnemo 是支援無界抓、AI 分類與外部 Agent 協作的 Windows 本機素材庫。
 
 The website demonstrates the workflow. The CLI operates the installed vault on the user's machine. Run `mnemo schema --json` to discover the exact commands of that installation.
 
