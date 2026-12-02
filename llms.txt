@@ -1,0 +1,11 @@
+# Mnemo Design Vault
+
+> Local-first design asset manager for Windows with browser capture, AI classification and a JSON CLI for Codex, Claude Code, Antigravity and scripts. Mnemo 是支援無界抓、AI 分類與外部 Agent 協作的 Windows 本機素材庫。
+
+The website demonstrates the workflow. The CLI operates the installed vault on the user's machine. Run `mnemo schema --json` to discover the exact commands of that installation.
+
+## Agent integration
+
+- [Agent quickstart](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/agent-quickstart.md): CLI discovery, vault paths, search, original-file paths and revision-aware writes.
+- [Copy the Agent setup](https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/#agent-setup): Copy a prompt or PowerShell connection check for the local installation.
+- [GitHub repository](https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site): Public documentation and animated demo sources.
