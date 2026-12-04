@@ -1,203 +1,158 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-type="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Mnemo Design Vault 是用 Rust 原生編譯的 Windows 本機設計素材庫，支援無界抓、AI 素材分類，以及 Codex、Claude Code 和 Antigravity 的 Agent CLI。">
-  <meta name="robots" content="index, follow">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="透過原創素材與模擬動畫，了解 Mnemo 如何收集設計素材、讓 Agent 整理，並在同一張板上協作。">
   <meta property="og:title" content="Mnemo Design Vault｜Windows 本機設計素材庫">
-  <meta property="og:description" content="看無界抓與 Agent 協作的操作展示，複製指令接上本機素材庫。">
-  <meta property="og:url" content="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/">
-  <meta property="og:image" content="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/mnemo-logo.png">
+  <meta property="og:description" content="透過原創素材與模擬動畫，了解 Mnemo 如何收集設計素材、讓 Agent 整理，並在同一張板上協作。">
+  <meta property="og:image" content="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/assets/demo/observatory.webp">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/">
   <link rel="icon" type="image/png" href="./mnemo-logo.png">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="Mnemo Agent 文件索引">
-  <title>Mnemo Design Vault｜操作展示與 Agent 接入</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./simulation.css">
+  <title>Mnemo Design Vault｜Windows 本機設計素材庫</title>
   <script src="./i18n.js" defer></script>
+  <script src="./simulation.js" defer></script>
   <script src="./showcase.js" defer></script>
   <script src="./agent-setup.js" defer></script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Mnemo Design Vault",
-      "description": "A native Windows design asset manager written in Rust, with browser capture, AI classification, and a standalone JSON CLI for external agents.",
-      "operatingSystem": "Windows",
-      "applicationCategory": "DesignApplication",
-      "url": "https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/",
-      "downloadUrl": "https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/latest/download/Mnemo-Windows-x64-base.zip",
-      "license": "https://www.mozilla.org/en-US/MPL/2.0/"
-    }
-  </script>
 </head>
 <body>
-<a class="skip" href="#capture" data-jump="capture">跳到操作展示</a>
+<a class="skip" href="#top">跳到主要內容</a>
 <header class="site-header">
-  <div class="page-wrap site-bar">
-    <a class="wordmark" href="#top"><img class="brand-logo" src="./mnemo-logo.png" width="28" height="28" alt=""><b>Mnemo</b><span>Design Vault</span></a>
-    <nav aria-label="核心功能">
-      <a href="#capture" data-jump="capture">無界抓</a><a href="#classify" data-jump="classify">Agent 分類</a><a href="#collaborate" data-jump="collaborate">Agent 協作</a>
+  <div class="wrap site-bar">
+    <a class="wordmark" href="#top"><img src="./mnemo-logo.png" width="28" height="28" alt=""><strong>Mnemo.</strong><span>Design Vault</span></a>
+    <nav aria-label="網站導覽">
+      <a href="#film">操作展示</a><a href="#features">功能介紹</a><a href="#agent-setup">Agent 接入</a>
     </nav>
     <button class="theme-button" id="theme" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>暗房</span></button>
   </div>
 </header>
 <main id="top">
-  <section class="intro page-wrap" aria-labelledby="title">
-    <p class="product-type">Windows 本機設計素材庫</p>
-    <h1 id="title">看到就抓。 <span>讓 Agent 接手。</span></h1>
-    <p class="intro-description">從正在看的畫面收下靈感，讓 Agent 分類，再從你的工作台找回同一份原檔。</p>
-    <div class="intro-actions">
-      <a class="intro-download" href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/latest/download/Mnemo-Windows-x64-base.zip">下載 Windows x64</a>
-      <a class="intro-jump" href="#capture" data-jump="capture">向下看操作<i aria-hidden="true"></i></a>
-      <a class="intro-setup" href="#agent-setup">Agent 接入</a>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="product-type">Windows 本機設計素材庫</p>
+      <h1 id="title">收下素材，<br>一起做作品。</h1>
+      <p class="hero-desc">眼前的圖像、影片和聲音，收進一座本機庫。把參考排在同一張板上，和 Agent 指著畫面討論，再保存成可以接著改的作品。</p>
+      <div class="actions">
+        <a class="primary" href="#film">看操作演示 <span aria-hidden="true">↓</span></a>
+        <a class="secondary" href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/latest/download/Mnemo-Windows-x64-base.zip">下載 Windows x64</a>
+      </div>
+    </div>
+    <div class="hero-screen">
+      <div class="window-label"><span class="indicator"></span><span>Mnemo for Windows</span><span>視覺協作 · 模擬演示</span></div>
+      <div class="simulation-stage hero-simulation" data-hero-scene><img class="sim-fallback" src="./assets/demo/observatory.webp" alt="自製素材《海岸觀測站》" fetchpriority="high"></div>
     </div>
   </section>
 
-  <section class="tour" id="film" aria-label="Mnemo 操作展示" tabindex="-1">
-    <div class="tour-pin" id="tour-pin">
-      <div class="source-picker" role="group" aria-label="切換示範來源">
-        <button type="button" data-source="image" aria-pressed="true"><img src="./assets/signal.webp" alt=""><span>網頁原圖</span></button>
-        <button type="button" data-source="video" aria-pressed="false"><img src="./assets/phase-poster.webp" alt=""><span>影片連結</span></button>
-        <button type="button" data-source="audio" aria-pressed="false"><span class="picker-symbol wave-symbol" aria-hidden="true">▂▅▃▆▂</span><span>系統聲音</span></button>
-        <button type="button" data-source="text" aria-pressed="false"><span class="picker-symbol" aria-hidden="true">Aa</span><span>剪貼板</span></button>
-        <button type="button" data-source="file" aria-pressed="false"><img src="./assets/knot.webp" alt=""><span>本機檔案</span></button>
+  <section class="film" id="film" aria-labelledby="film-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="film-title">從收進來，到做下去。</h2>
+        <p>沿用 Mnemo 桌面布局，以原創素材模擬三段操作。</p>
       </div>
-      <div class="theater" id="theater" role="img" aria-label="玻璃球從網頁收下原圖，素材進到 Mnemo，由 Agent 分類，再交給外部 Agent 使用。">
-        <div class="world" id="world" data-scene="source" data-kind="image" aria-hidden="true">
-          <div class="desktop-wallpaper"></div>
-          <div class="window vault-window" id="vault-window">
-            <div class="vault-top"><span class="mini-orb">Mnemo</span><div class="search-bar"><i class="search-icon"></i><span id="gallery-search">搜尋標題、作者或標籤⋯</span><kbd>Ctrl+K</kbd><small>色彩・分類</small></div><div class="window-actions">−　□　×</div></div>
-            <div class="gallery-tabs"><b>全部</b><span>圖片</span><span>影片</span><span>音訊</span><span>文字</span></div>
-            <div class="gallery-grid">
-              <div class="gallery-col">
-                <article class="tile tile-new" id="gallery-new"><div class="new-art"><img id="new-image" src="./assets/signal.webp" alt=""><span id="new-symbol"></span></div><div class="tile-text"><b data-field="title">SIGNAL 海報</b><small id="gallery-meta">網頁原圖</small></div></article>
-                <article class="tile tile-tall"><img src="./assets/architecture.webp" alt=""><div class="tile-text"><b>拱廊研究</b><small>光影・建築</small></div></article>
-                <article class="tile tile-short"><img src="./assets/violet.webp" alt=""><div class="tile-text"><b>折射曲面</b><small>玻璃</small></div></article>
-              </div>
-              <div class="gallery-col">
-                <article class="tile tile-square"><img src="./assets/knot.webp" alt=""><div class="tile-text"><b>銀鉻三葉結</b><small>960 × 1040</small></div></article>
-                <article class="tile tile-note"><p>用有節奏的留白區分展覽文案與作品圖。</p><div class="tile-text"><b>展覽版式筆記</b><small>文字</small></div></article>
-              </div>
-              <div class="gallery-col">
-                <article class="tile tile-wave"><div class="waveform" data-wave></div><div class="tile-text"><b>系統內錄</b><small>00:10</small></div></article>
-                <article class="tile tile-tall"><img src="./assets/dune.webp" alt=""><div class="tile-text"><b>沙丘稜線</b><small>地景・光影</small></div></article>
-              </div>
-              <div class="gallery-col">
-                <article class="tile tile-video"><img src="./assets/phase-poster.webp" alt=""><span class="duration">00:06</span><div class="tile-text"><b>Phase Loop</b><small>影片</small></div></article>
-                <article class="tile tile-tall"><img src="./assets/moss.webp" alt=""><div class="tile-text"><b>葉片細節</b><small>植物・紋理</small></div></article>
-              </div>
-            </div>
-            <div class="project-card" id="project-card"><div class="project-art"><img id="project-image" src="./assets/signal.webp" alt=""><span id="project-symbol"></span></div><div><small>專案標籤</small><b>展覽提案</b><p data-field="title">SIGNAL 海報</p></div></div>
+      <div class="reel-toolbar"><nav class="reel-nav" aria-label="動畫章節">
+        <a id="capture" href="#capture" data-reel="capture" aria-current="location"><span>01</span>無界抓</a>
+        <a id="classify" href="#classify" data-reel="classify"><span>02</span>Agent 分類</a>
+        <a id="collaborate" href="#collaborate" data-reel="collaborate"><span>03</span>Agent 協作</a>
+      </nav><button type="button" class="play flow-button" data-flow hidden><span aria-hidden="true">▶</span>播放完整流程</button></div>
+      <div class="player tour-player" data-player="main" data-initial="capture">
+        <div class="reel-visual"><div class="screen simulation-stage" data-screen><img class="sim-fallback" src="./assets/demo/observatory.webp" alt="自製素材《海岸觀測站》" loading="lazy"></div><div class="reel-progress" aria-hidden="true" hidden><i data-progress></i></div></div>
+        <div class="player-side">
+          <p class="shot-number" data-number></p>
+          <h3 data-title>鎖定網頁原圖</h3>
+          <p data-copy>浮球命中目標後，桌面顯示可收藏的素材與確認按鈕。</p>
+          <ol class="shot-steps" data-steps></ol>
+          <div class="player-controls" data-controls hidden>
+            <button type="button" class="play" data-play>播放動畫</button>
+            <button type="button" class="play" data-expand>放大演示</button>
           </div>
-
-          <div class="window source-window" id="source-window">
-            <div class="source-top"><div class="source-title"><i class="origin-icon"></i><b data-field="windowTitle">設計參考頁</b></div><div class="window-actions">−　□　×</div></div>
-            <div class="source-location"><span data-field="location">studio.example / signal</span></div>
-            <div class="source-body">
-              <div class="source-art" id="source-art">
-                <img id="source-image" src="./assets/signal.webp" alt="">
-                <video id="source-film" src="./assets/phase-loop.mp4" poster="./assets/phase-poster.webp" muted playsinline loop preload="none" hidden></video>
-                <div id="source-wave" hidden><div class="waveform" data-wave></div></div>
-                <p id="source-note" hidden>主視覺以高反差字型、縱向分欄排版，再加入重複的幾何線條。</p>
-                <div class="lock-outline"><i></i><i></i><i></i><i></i></div>
-              </div>
-              <div class="source-copy"><small data-field="origin">平面設計</small><b data-field="title">SIGNAL 海報</b><span data-field="sourceDetail">設計研究 · 原始圖檔</span></div>
-            </div>
-          </div>
-
-          <div class="window inspector" id="inspector">
-            <div class="vault-top"><span class="mini-orb">Mnemo</span><div class="search-bar"><i class="search-icon"></i>搜尋素材⋯<kbd>Ctrl+K</kbd><small>色彩・分類</small></div><div class="window-actions">−　□　×</div></div>
-            <div class="inspector-body">
-              <div class="inspect-left">
-                <div class="inspect-head"><b data-field="title">SIGNAL 海報</b><small id="inspect-kind">來源原圖</small></div>
-                <div class="inspect-art"><img id="inspect-image" src="./assets/signal.webp" alt=""><span id="inspect-symbol"></span><div class="scan-line"></div></div>
-                <div class="inspect-meta"><span>來源</span><span data-field="location">studio.example / signal</span></div>
-              </div>
-              <div class="inspect-right">
-                <b class="window-heading">標題、標籤與設計筆記</b>
-                <div class="inspector-actions"><span class="classification-status">Agent 分類</span><span id="class-job"></span></div>
-                <div class="metadata">
-                  <div><small>分類</small><b id="category-path">尚未分類</b></div>
-                  <div><small>標籤</small><div id="tags" class="tags"></div></div>
-                  <div><small>設計筆記</small><p id="asset-note">等待整理</p></div>
-                </div>
-                <div class="copy-handoff" id="copy-handoff"><b>內建 Agent 協作窗</b><span class="app-control" id="handoff-control">一鍵複製給外部 AI 的接入提示詞</span></div>
-              </div>
-            </div>
-            <div class="strategy-panel" id="strategy-panel">
-              <b>設定與模型</b><p>Agent 自動分類與打標節奏</p>
-              <div><span>僅手動觸發整理</span><span class="app-control" id="classify-control">入庫馬上整理</span></div>
-            </div>
-          </div>
-
-          <div class="window agent-window" id="agent-window">
-            <div class="agent-top"><i class="terminal-icon">›_</i><b>外部 Agent</b><small>Mnemo CLI · JSON</small></div>
-            <div class="agent-body">
-              <div class="agent-message" id="agent-message">把剛收的素材加上「展覽提案」標籤。</div>
-              <div class="trace" id="trace-search"><span>Codex</span><div><code>search</code><p>以分類與標籤查找素材</p></div><small>已找到</small></div>
-              <div class="trace" id="trace-path"><span>Codex</span><div><code>export-path</code><p id="agent-path">取得素材原檔路徑</p></div><small>已讀取</small></div>
-              <div class="trace" id="trace-edit"><span>Claude</span><div><code>tag --add 展覽提案</code><p>以同一個素材 ID 寫回標籤</p></div><small>已寫回</small></div>
-            </div>
-          </div>
-
-          <div class="capture-orb" id="capture-orb"><div class="orb-glass"><div class="orb-rim"></div><div class="orb-window"></div><div class="orb-tint"></div><div class="waveform" id="orb-wave" data-wave></div></div><div class="orb-lock"></div></div>
-          <div class="capture-popover" id="capture-popover"><span data-field="popover">原圖已鎖定</span><b id="confirm-label">確認收下</b></div>
-          <div class="flight" id="flight"><img id="flight-image" src="./assets/signal.webp" alt=""><span id="flight-symbol"></span></div>
-          <div class="cursor" id="cursor"><i></i><span></span></div>
-          <div class="capture-receipt" id="capture-receipt">已收進 Mnemo</div>
         </div>
       </div>
-
-      <button type="button" class="motion-button" id="motion" aria-pressed="false">減少動態</button>
-      <div class="caption-wrap">
-        <div class="caption page-wrap">
-          <h2 id="caption-title">無界抓</h2>
-          <p id="caption-copy">在作品頁找到想收藏的圖，讓玻璃球跟著游標。</p>
-        </div>
-      </div>
-    </div>
-    <div class="tour-nodes" aria-hidden="true">
-      <div class="tour-node" id="capture"></div>
-      <div class="tour-node" id="classify"></div>
-      <div class="tour-node" id="collaborate"></div>
     </div>
   </section>
 
-  <div class="tour-technical">
-    <details id="technical" class="technical page-wrap"><summary>查看 Agent 協作指令</summary><pre id="command"></pre></details>
-  </div>
-
-  <section class="native-details" id="native" aria-label="桌面程式特性">
-    <dl class="native-facts page-wrap">
-      <div>
-        <dt>Rust 原生編譯</dt>
-        <dd>桌面畫廊和 CLI 都編譯成 Windows 原生執行檔。</dd>
+  <section class="guide wrap" id="features" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">功能介紹</h2>
+      <p>先讀它能做什麼，再看實際操作發生在哪裡。</p>
+    </div>
+    <nav class="feature-index" aria-label="功能目錄">
+      <a href="#feature-capture" data-feature="capture-guide" aria-current="location">採集</a>
+      <a href="#feature-vault" data-feature="vault">本機倉庫</a>
+      <a href="#feature-gallery" data-feature="gallery">畫廊與搜尋</a>
+      <a href="#feature-organize" data-feature="classify">Agent 整理</a>
+      <a href="#feature-board" data-feature="collaborate">拼接板</a>
+      <a href="#feature-video" data-feature="video">影片分析</a>
+      <a href="#feature-work" data-feature="work">作品與匯出</a>
+      <a href="#feature-agent" data-feature="handoff">外部接手</a>
+    </nav>
+    <div class="feature-copy">
+      <article id="feature-capture">
+        <h3>看到就收下</h3>
+        <p>用玻璃浮球取網頁原圖、GIF 或影片。檔案可拖入，文字可從剪貼板收取，Windows 正在播放的聲音則可直接內錄。</p>
+      </article>
+      <article id="feature-vault">
+        <h3>原檔留在你選的地方</h3>
+        <p>素材留在自選的本機資料夾。詳情可回查原檔、出處和主色，增強版本可以另存，倉庫也可以搬移。</p>
+      </article>
+      <article id="feature-gallery">
+        <h3>從畫面找回素材</h3>
+        <p>在同一畫廊瀏覽多種媒體，按主色、標籤、分類或關鍵字找回。選中多件素材後，可以並排或交給 Agent。</p>
+      </article>
+      <article id="feature-organize">
+        <h3>讓 Agent 整理你收的東西</h3>
+        <p>Agent 可以補上分類、標籤與設計筆記。新素材可手動處理，也能按自訂數量或時間集中整理，再沿標籤回到對應畫面。</p>
+      </article>
+      <article id="feature-board">
+        <h3>和 Agent 一起看這張板</h3>
+        <p>把參考排在同一張板上，對畫面插針、框選，或在影片圈一個時間區間。每個標記可以附上自己的問題。</p>
+      </article>
+      <article id="feature-video">
+        <h3>找到影片裡值得看的瞬間</h3>
+        <p>影片詳情會顯示清楚的代表幀，點一下回到原片時間。要細看轉場、回彈或停頓，可以圈選區間，用更密集的取樣檢查。</p>
+      </article>
+      <article id="feature-work">
+        <h3>把討論留成能續編的作品</h3>
+        <p>保存正文、素材順序、來源與修訂版本。把靜圖與字幕渲染成分鏡預演，也能把作品和引用素材一起匯出。</p>
+      </article>
+      <article id="feature-agent">
+        <h3>換個 Agent，接著做同一件事</h3>
+        <p>外部 Agent 透過 CLI 或 MCP 讀取同一座庫，找原圖、讀回討論串和目前修訂。外部回覆也能出現在桌面對話裡。</p>
+        <a href="#agent-setup">前往 Agent 接入</a>
+      </article>
+    </div>
+    <div class="player guide-player" data-player="guide" data-initial="capture-guide">
+      <div class="screen simulation-stage" data-screen><img class="sim-fallback" src="./assets/demo/observatory.webp" alt="自製素材《海岸觀測站》" loading="lazy"></div>
+      <div class="player-side">
+        <p class="shot-number" data-number></p>
+        <h3 data-title>鎖定網頁原圖</h3>
+        <p data-copy>浮球命中目標後，桌面顯示可收藏的素材與確認按鈕。</p>
+        <ol class="shot-steps" data-steps></ol>
+        <div class="player-controls" data-controls hidden>
+          <button type="button" class="play" data-play>播放動畫</button>
+          <button type="button" class="play" data-expand>放大演示</button>
+        </div>
       </div>
-      <div>
-        <dt>輕量執行</dt>
-        <dd>CLI 可獨立開庫。腳本可直接搜尋素材、取得原檔。</dd>
-      </div>
-      <div>
-        <dt>快速瀏覽與搜尋</dt>
-        <dd>畫廊用 GPU 渲染縮圖，搜尋走本機索引。</dd>
-      </div>
-    </dl>
+    </div>
   </section>
 
   <section class="agent-setup" id="agent-setup" aria-labelledby="setup-title">
-    <div class="page-wrap setup-wrap">
+    <div class="wrap setup-wrap">
       <div class="setup-intro">
         <h2 id="setup-title">接上你的 Agent。</h2>
         <p>在裝有 Mnemo 的 Windows 電腦上，把配置貼進 Codex、Claude Code 或 Antigravity。想先檢查連線，可以直接貼到 PowerShell。</p>
-        <a href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/blob/main/agent-quickstart.md">Agent 接入指南</a>
+        <a class="text-link" href="./agent-quickstart.md">Agent 接入指南</a>
       </div>
       <div class="setup-card">
         <div class="setup-actions">
-          <button type="button" class="copy-primary" data-copy="agent">複製 Agent 配置</button>
-          <button type="button" class="copy-alternate" data-copy="powershell">複製 PowerShell 檢查</button>
+          <button type="button" class="primary" data-copy="agent">複製 Agent 配置</button>
+          <button type="button" class="secondary" data-copy="powershell">複製 PowerShell 檢查</button>
         </div>
         <p id="copy-status" class="copy-status" role="status"></p>
         <details class="setup-details">
@@ -217,10 +172,17 @@
     </div>
   </section>
 </main>
+
 <footer class="site-footer">
-  <div class="page-wrap footer-row"><a class="wordmark" href="#top"><img class="brand-logo" src="./mnemo-logo.png" width="20" height="20" alt=""><b>Mnemo</b></a><span>Windows · MPL-2.0</span><div class="footer-links"><a href="./llms.txt">Agent 文件索引</a><a href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site">GitHub</a></div></div>
-  <p class="page-wrap site-thanks">感謝你使用我們的工具，這是我們的榮幸。</p>
+  <div class="wrap">
+    <div class="footer-row"><a class="wordmark" href="#top"><strong>Mnemo.</strong></a><span>Windows · MPL-2.0</span><div class="footer-links"><a href="./llms.txt">Agent 文件索引</a><a href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site">GitHub</a></div></div>
+    <p class="credits">《潮汐之光》的圖像、素材資料和對話均為原創演示內容。操作以 Mnemo 的桌面布局模擬。</p>
+  </div>
 </footer>
+<dialog class="simulation-dialog" aria-label="放大演示">
+  <form method="dialog"><button type="submit">關閉預覽</button></form>
+  <div class="simulation-stage" data-dialog-screen></div>
+</dialog>
 <noscript><p class="no-script">啟用 JavaScript 以播放互動展示。</p></noscript>
 </body>
 </html>
