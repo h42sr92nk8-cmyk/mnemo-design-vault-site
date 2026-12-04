@@ -1,637 +1,276 @@
+// SPDX-License-Identifier: MPL-2.0
 "use strict";
 
-const $ = id => document.getElementById(id);
-const duration = 19.6;
-const world = $("world");
-const theater = $("theater");
-const tour = $("film");
-const tourPin = $("tour-pin");
-const film = $("source-film");
-const media = matchMedia("(prefers-reduced-motion: reduce)");
-const projectTag = mnemoText("展覽提案");
+(() => {
+  const { Stage, t } = mnemoSimulation;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const shot = (scene, state, title, copy, focus, duration = 2800) => ({ scene, state, title, copy, focus, duration });
+  const openSource = shot("capture", "open", t("打開素材預覽", "打开素材预览", "Open an asset preview"), t("先看完整構圖，右上方的玻璃浮球準備接近。", "先看完整构图，右上方的玻璃浮球准备接近。", "Start with the full composition as the capture orb approaches."), null);
+  const aim = shot("capture", "aim", t("把浮球移到素材上", "把浮球移到素材上", "Move the orb over the asset"), t("示範使用自製的海岸觀測站圖片。浮球移到圖上後，準備鎖定原圖。", "演示使用自制的海岸观测站图片。浮球移到图上后，准备锁定原图。", "Use the original observatory image as a sample. Move the capture orb over it."), [664, 470, 1.2]);
+  const lock = shot("capture", "lock", t("確認收下原圖", "确认收下原图", "Confirm the original"), t("命中後顯示素材名稱和收藏按鈕，按下才入庫。", "命中后显示素材名称和收藏按钮，按下才入库。", "Mnemo identifies the asset and waits for you to confirm the capture."), [764, 554, 1.45]);
+  const confirm = shot("capture", "confirm", t("按下「收下原圖」", "按下「收下原图」", "Click Save original"), t("確認時，收取按鈕回彈，鏡頭跟著素材收進畫廊。", "确认时，收取按钮回弹，镜头跟着素材收进画廊。", "The confirmation presses in before the camera follows the asset into the gallery."), [820, 617, 1.53]);
+  const transfer = shot("gallery", "transfer", t("原圖飛入畫廊", "原图飞入画廊", "Follow the image into the gallery"), t("素材從浮球移到第一張卡位，抵達後才顯示入庫結果。", "素材从浮球移到第一张卡位，抵达后才显示入库结果。", "The captured image lands in the first card slot before the gallery shows its receipt."), [505, 377, 1.17]);
+  const intake = shot("gallery", "imported", t("回到畫廊看新素材", "回到画廊看新素材", "Find the new asset in the gallery"), t("剛收藏的圖成為一張素材卡，和影片、音訊及文字放在同一座庫。", "刚收藏的图成为一张素材卡，和视频、音频及文字放在同一个库。", "The captured image becomes a card beside video, audio, and text in the same vault."), [425, 315, 1.32]);
+  const source = shot("detail", "source", t("核對來源與原檔", "核对来源与原文件", "Check the original and source"), t("來源、檔案規格與本機原檔集中在右邊的資料欄。", "来源、文件规格与本地原文件集中在右侧资料栏。", "The details sidebar keeps the source, file format, and original path together."), [1030, 330, 1.56]);
+  const palette = shot("detail", "tags", t("查看主色與設計筆記", "查看主色与设计笔记", "Inspect palette and notes"), t("記下冷色結構和暖色光帶，之後可以靠這些線索找回。", "记下冷色结构和暖色光带，之后可以靠这些线索找回。", "Use details such as cool surfaces and warm light to find the reference again."), [1035, 475, 1.53]);
+  const audio = shot("detail", "audio", t("查看內錄聲音", "查看内录声音", "Inspect a recording"), t("示意波形、回放位置與轉寫入口。", "演示波形、回放位置与转写入口。", "The simulated recording shows the waveform, playhead, and transcription control."), [440, 300, 1.25]);
+  const inspect = shot("detail", "inspect", t("開啟素材詳情", "打开素材详情", "Open the asset details"), t("原圖在左側，資料欄在右側，從這裡發起 Agent 整理。", "原图在左侧，资料栏在右侧，从这里发起 Agent 整理。", "The asset and its metadata stay visible when you ask the agent to organize it."), [970, 368, 1.28]);
+  const queue = shot("detail", "queue", t("送出整理任務", "送出整理任务", "Queue the organization task"), t("按下整理後，先看到任務受理，再開始分析畫面。", "点下整理后，先看到任务受理，再开始分析画面。", "Mnemo acknowledges the task before the analysis starts."), [1090, 434, 1.48]);
+  const scan = shot("detail", "scan", t("讀取畫面與色票", "读取画面与色板", "Read the image and palette"), t("掃描掠過原圖，準備寫回可用於搜尋的描述。", "扫过原图后，生成可以用于搜索的描述。", "The scan reads the image and prepares metadata you can search for later."), [555, 405, 1.18]);
+  const classify = shot("gallery", "batch", t("Agent 將標籤寫回素材卡", "Agent 将标签写回素材卡", "Agent writes tags to the card"), t("整理回執顯示完成，觀測站卡片出現「沿岸建築」和「暖色光帶」等標籤。", "整理回执显示完成，观测站卡片出现「沿岸建筑」和「暖色光带」等标签。", "The receipt confirms the update and the observatory card shows its new tags."), [360, 325, 1.4], 3200);
+  const filter = shot("gallery", "find", t("按色彩或標籤找回", "按色彩或标签找回", "Find by color or tag"), t("打開搜尋面板，把主色、標籤及分類組合成篩選條件。", "打开搜索面板，把主色、标签和分类组合成筛选条件。", "Combine dominant colors, tags, and categories in the search panel."), [660, 215, 1.32]);
+  const results = shot("gallery", "results", t("回到符合條件的素材", "回到符合条件的素材", "Return to the filtered references"), t("用暖色光帶把觀測站、門廊與霧面長廊重新聚在一起。", "用暖色光带把观测站、门廊和雾面长廊重新聚在一起。", "The warm-light tag brings the observatory, passage, and corridor back together."), [595, 360, 1.08]);
+  const select = shot("gallery", "select", t("選中三張設計參考", "选中三张设计参考", "Select three references"), t("觀測站、琥珀門廊和霧面長廊共用一條暖色光線。", "观测站、琥珀门廊和雾面长廊共用一条暖色光线。", "Select the observatory, amber passage, and fog corridor for their shared light treatment."), [445, 515, 1.18]);
+  const send = shot("gallery", "send", t("把選取交給 Agent", "把选中的素材交给 Agent", "Send the selection to the agent"), t("從底部選取列開啟協作視圖。", "从底部选取栏打开协作视图。", "Open the collaboration view from the selection bar."), [650, 682, 1.32]);
+  const board = shot("studio", "board", t("在同一個視窗並排看圖", "在同一个窗口并排看图", "Compare in the same window"), t("三張參考一起進入拼接板，對話留在右側。", "三张参考一起进入拼接板，对话留在右侧。", "All three references stay visible beside their shared conversation."), null, 3100);
+  const mark = shot("studio", "mark", t("在觀測站的光帶插針", "在观测站的光带插针", "Pin the observatory light"), t("用編號 ① 標出要看的位置，再詢問怎樣與右圖門廊銜接。", "用编号 ① 标出要看的位置，再询问怎样与右图门廊衔接。", "Use pin ① to point to a specific light slit and ask how it should lead into the doorway."), [420, 354, 1.28]);
+  const draft = shot("studio", "draft", t("給標記寫一條問題", "给标记写一条问题", "Write the question beside the pin"), t("把光帶的銜接問題寫進輸入框。", "把光带的衔接问题写进输入框。", "Type the transition question in the composer."), [1088, 692, 1.42]);
+  const wait = shot("studio", "waiting", t("Agent 讀取當輪參考", "Agent 读取当轮参考", "Agent reads the current references"), t("送出後標記留在畫面上，側欄顯示正在讀取參考。", "发送后标记留在画面上，侧栏显示正在读取参考。", "The pin stays on the board while the agent reads the selected references."), [1075, 400, 1.32]);
+  const reply = shot("studio", "reply", t("沿著同一標記討論", "沿着同一标记讨论", "Discuss the same marked detail"), t("模擬 Agent 引用標記 ①，提出用陰影來連接兩個場景。", "模拟 Agent 引用标记 ①，提出用阴影来连接两个场景。", "The simulated agent refers to pin ① and suggests connecting the shots through their shadows."), [1085, 391, 1.42], 3300);
+  const handoff = shot("studio", "handoff", t("外部 Agent 讀取同一版本", "外部 Agent 读取同一版本", "Hand off the same revision"), t("交接回執列出作品版本與三件參考，下一位可以沿用這份上下文。", "交接回执列出作品版本与三件参考，下一位可以沿用这份上下文。", "The handoff receipt records the work revision and all three references, ready to continue."), [1110, 504, 1.45]);
+  const playback = shot("video", "play", t("打開影片詳情", "打开视频详情", "Open video details"), t("畫面、控制列、關鍵幀和檔案規格都在同一處。", "画面、控制栏、关键帧和文件规格都在同一处。", "The viewer keeps playback, keyframes, and file details together."), [545, 450, 1.18]);
+  const range = shot("video", "range", t("圈出想分析的時段", "圈出想分析的时段", "Select a time range"), t("時間軸上的淡藍區段保留本輪要看的原片範圍。", "时间轴上的淡蓝区段保留本轮要看的原片范围。", "The blue interval marks the part of the timeline to analyze."), [495, 584, 1.4]);
+  const frame = shot("video", "frame", t("點關鍵幀跳到原片時間", "点关键帧跳到原片时间", "Jump to a keyframe’s timestamp"), t("點擊 F03 後，播放頭跳到 00:08.600，畫面切到琥珀門廊。", "点击 F03 后，播放头跳到 00:08.600，画面切到琥珀门廊。", "Selecting F03 moves the playhead to 00:08.600, where the Amber Passage appears."), [430, 638, 1.44]);
+  const compare = shot("video", "compare", t("從另一個關鍵幀比較", "用另一个关键帧比较", "Compare another keyframe"), t("再點選 F05，跳到海崖信標，比較冷暖光的變化。", "再点选 F05，跳到海崖信标，比较冷暖光的变化。", "Select F05 to jump to the cliff beacon and compare the shift in lighting."), [525, 606, 1.35]);
+  const work = shot("work", "edit", t("打開作品與引用", "打开作品与引用", "Open the work and its references"), t("文稿、三個鏡頭和三件素材保存在同一份作品。", "文稿、三个镜头和三件素材保存在同一份作品。", "The writing, three shots, and three references are kept in one work."), [500, 385, 1.2]);
+  const saved = shot("work", "saved", t("成果保存為新版本", "成果保存为新版本", "Save the work as a revision"), t("分鏡、素材和修改記錄一起存為《潮汐之光》v2。", "分镜、素材和修改记录一起存为《潮汐之光》v2。", "Save the storyboard, references, and changes together as Tidal Light v2."), null);
+  const exportPreview = shot("work", "preview", t("播放模擬分鏡預演", "播放模拟分镜预演", "Play the simulated storyboard"), t("從觀測站切到門廊，再沿光帶進入霧面長廊。", "从观测站切到门廊，再沿光带进入雾面长廊。", "Cut from the observatory to the doorway, then follow the light into the fog corridor."), null, 4850);
 
-const assets = {
-  image: {
-    title: "SIGNAL 海報", file: "signal.webp", symbol: "", tint: "#f45137",
-    windowTitle: "設計參考頁", location: "studio.example / signal", origin: "平面設計",
-    sourceDetail: "設計研究・原始圖檔", provenance: "網頁原圖・960 × 1040",
-    popover: "已鎖定來源原圖", confirm: "確認收下", evidence: "讀取圖像縮圖與主色票",
-    category: "平面設計／海報排版", tags: ["粗體字型", "高反差", "幾何版式"],
-    note: "粗黑字、朱紅色底與連續波形。可用來找展覽主視覺的排版參考。",
-    start: "在已配對的 X 或 Pixiv 作品頁，找到想收藏的圖。", gesture: "按住浮球，拖到要收藏的海報上。",
-    ready: "玻璃球鎖定原圖後，按「確認收下」。", done: "原圖和可取得的來源資訊一起入庫。"
-  },
-  video: {
-    title: "Phase Loop 動態短片", file: "phase-poster.webp", symbol: "", tint: "#527fea",
-    windowTitle: "影片作品頁", location: "studio.example / phase-loop", origin: "動態設計",
-    sourceDetail: "影片連結・00:06", provenance: "影片・00:06",
-    popover: "貼連結收影片", confirm: "下載並入庫", evidence: "讀取影片關鍵幀與主色票",
-    category: "動態參考／轉場與節奏", tags: ["循環動態", "同心圓", "冷色"],
-    note: "同心圓在藍色背景上循環變形，可按動態或構圖找回。",
-    start: "複製影片的作品頁網址。", gesture: "點玻璃球，選「貼連結收影片」。",
-    ready: "貼上作品網址，用已設定的下載器收影片。", done: "下載完成後，影片原檔會進入素材庫。"
-  },
-  audio: {
-    title: "系統內錄", file: "", symbol: "♫", tint: "#ef817a",
-    windowTitle: "桌面正在播放", location: "Windows / 系統音訊", origin: "聲音靈感",
-    sourceDetail: "桌面正在播放的聲音", provenance: "音訊・系統內錄",
-    popover: "聽歌直錄", confirm: "停止並入庫", evidence: "讀取音訊中繼資料與已有文字線索",
-    category: "聲音靈感／氛圍配樂", tags: ["氛圍", "節奏", "聲音參考"],
-    note: "示範按中繼資料與文字線索歸入氛圍參考。",
-    start: "在 Windows 播放一段你想保存的聲音。", gesture: "點玻璃球，在快捷選單開啟「聽歌直錄」。",
-    ready: "球內波形顯示正在錄音。按「停止並入庫」。", done: "錄音變成同一座庫裡的一張音訊卡。"
-  },
-  text: {
-    title: "展覽版式筆記", file: "", symbol: "Aa", tint: "#a398ab",
-    windowTitle: "剪貼板", location: "Windows / 剪貼板", origin: "設計文案",
-    sourceDetail: "已複製的文字片段", provenance: "文字・剪貼板",
-    popover: "剪貼板收集", confirm: "收下文字", evidence: "讀取筆記內容",
-    category: "平面設計／海報排版", tags: ["版式筆記", "高反差", "字型"],
-    note: "以高反差字型和縱向分欄建立主視覺。",
-    start: "在任何視窗複製一段想保留的文字。", gesture: "點玻璃球開啟快捷選單。",
-    ready: "選「剪貼板收集」，也可使用已設定的全域快捷鍵。", done: "文字存成素材卡，可搜尋、加標籤。"
-  },
-  file: {
-    title: "銀鉻三葉結", file: "knot.webp", symbol: "", tint: "#678cd1",
-    windowTitle: "檔案總管", location: "本機資料夾 / chrome-knot.webp", origin: "本機檔案",
-    sourceDetail: "WebP・960 × 1040", provenance: "本機檔案・960 × 1040",
-    popover: "拖放檔案", confirm: "鬆手入庫", evidence: "讀取圖像縮圖與主色票",
-    category: "材質光影／金屬與粒子", tags: ["銀鉻", "高光", "立體造型"],
-    note: "棚燈在拋光表面形成強高光。可從金屬材質分類找回。",
-    start: "打開有素材的資料夾。", gesture: "拖住原始檔，移到懸浮玻璃球。",
-    ready: "放開檔案就會開始入庫。", done: "原始檔保存在 Mnemo 的本機素材庫。"
-  }
-};
-
-const chapters = {
-  capture: {
-    name: "無界抓",
-    // Approach quickly, hold at the lock, then speed up the transfer into the gallery.
-    pace: [[0,1.42], [1.22,1.48], [2.10,1.14], [2.69,.69], [3.41,.69],
-      [3.86,1.55], [4.30,1.62], [4.76,.81], [5.39,.92], [5.86,1.10]]
-  },
-  classify: {
-    name: "Agent 分類",
-    // Give the setting and the written metadata more time than the scan.
-    pace: [[5.87,1.46], [6.45,1.37], [6.96,.84], [7.29,.89], [7.93,1.55],
-      [8.37,1.63], [8.70,.73], [9.68,.75], [10.59,1.01]]
-  },
-  collaborate: {
-    name: "Agent 協作",
-    // Slow down for the write receipt and the final result between the two window moves.
-    pace: [[10.60,1.48], [11.39,.89], [12.08,1.41], [12.68,1.07], [13.42,1.04],
-      [14.43,1.25], [15.12,.73], [15.75,.80], [16.54,1.65], [17.38,.77],
-      [18.44,.78], [duration,1.09]]
-  }
-};
-const chapterIds = Object.keys(chapters);
-const chapterClips = chapterIds.map(id => buildClip(chapters[id].pace));
-const fullClip = buildClip(chapterIds.flatMap(id => chapters[id].pace));
-const lastChapter = chapterClips.length - 1;
-const chapterMarkers = chapterIds.map($);
-const chapterLinks = [...document.querySelectorAll(".site-bar [data-jump]")];
-const captions = [
-  [0, "capture", "start"],
-  [1.35, "capture", "gesture"],
-  [2.58, "capture", "ready"],
-  [3.55, "capture", "done"],
-  [4.80, "capture", "回到 Mnemo，打開剛入庫的素材。"],
-  [5.87, "classify", "配置模型後，在「設定與模型」選「入庫馬上整理」。"],
-  [7.2, "classify", "evidence"],
-  [8.68, "classify", "分類路徑、標籤與設計筆記寫回這件素材。"],
-  [10.6, "collaborate", "在內建協作窗複製接入提示詞，交給外部 Agent。"],
-  [11.8, "collaborate", "請外部 Agent 把這件素材加入「展覽提案」。"],
-  [12.76, "collaborate", "Codex 依分類和標籤查到素材。"],
-  [13.72, "collaborate", "沿用同一個素材 ID，取得本機原檔路徑。"],
-  [14.75, "collaborate", "Claude 用同一個素材 ID 寫回「展覽提案」標籤。"],
-  [16.65, "collaborate", "回到桌面畫廊，按「展覽提案」找回它。"]
-];
-const restFrames = [0, 1.9, 2.9, 4.65, 5.3, 6.72, 7.9, 9.4, 11.12, 12.5, 13.4, 14.3, 15.6, 17.8];
-
-const waveform = [28,46,32,59,43,75,52,85,64,47,77,55,61,33,46,23];
-for (const wave of document.querySelectorAll("[data-wave]")) {
-  waveform.forEach((height, index) => {
-    const bar = document.createElement("i");
-    bar.style.setProperty("--level", height + "%");
-    bar.style.setProperty("--delay", -67 * (index % 7) + "ms");
-    wave.append(bar);
-  });
-}
-const fields = new Map();
-for (const field of document.querySelectorAll("[data-field]")) {
-  const group = fields.get(field.dataset.field) || [];
-  group.push(field);
-  fields.set(field.dataset.field, group);
-}
-const styleElements = new Map(
-  ["capture-orb","capture-popover","capture-receipt","cursor","flight","vault-window","source-window",
-    "inspector","agent-window","gallery-new","project-card","trace-search","trace-path","trace-edit",
-    "agent-message","copy-handoff","strategy-panel","orb-wave"].map(id => [id, $(id).style])
-);
-const rim = document.querySelector(".orb-lock").style;
-const tint = document.querySelector(".orb-tint").style;
-const clickHalo = document.querySelector(".cursor span").style;
-const scan = document.querySelector(".scan-line").style;
-
-let source = "image";
-let selected = assets.image;
-let anchors = {};
-let viewport = { width: 1120, height: 530, compact: false };
-let time = 0;
-let activeClip = null;
-let playbackFrame = 0;
-let scrollFrame = 0;
-let requestedChapter = -1;
-let presentedChapter = -1;
-let sourcePlayback = false;
-let reduced = media.matches;
-let motionChosen = false;
-let currentCue = -1;
-let shownMetadata = "";
-let shownProject = false;
-let inView = true;
-
-const clamp = value => Math.min(1, Math.max(0, value));
-const blend = (a,b,t) => a + (b-a)*t;
-const interval = (at,start,end) => clamp((at-start)/(end-start));
-function ramp(at,start,end) {
-  const t = interval(at,start,end);
-  return t*t*(3-2*t);
-}
-
-// Each point pairs a storyboard time with the playback speed at that moment.
-function buildClip(points) {
-  let elapsed = 0;
-  const segments = points.slice(1).map(([end,endRate],index) => {
-    const [start,startRate] = points[index];
-    const beginsAt = elapsed;
-    // A smoothstep between two rates has the same average as a linear ramp.
-    elapsed += 2 * (end - start) / (startRate + endRate);
-    return { start, startRate, endRate, beginsAt, endsAt: elapsed };
-  });
-  return { start: points[0][0], end: points.at(-1)[0], segments };
-}
-
-function storyboardTime(clip,elapsed) {
-  const segment = clip.segments.find(({ endsAt }) => elapsed < endsAt);
-  if (!segment) return clip.end;
-  const { start, startRate, endRate, beginsAt, endsAt } = segment;
-  const fraction = interval(elapsed,beginsAt,endsAt);
-  // Integrating smoothstep keeps speed continuous as it passes each knot.
-  const area = fraction ** 3 * (1 - fraction / 2);
-  return start + (endsAt - beginsAt) * (startRate * fraction + (endRate - startRate) * area);
-}
-
-function opacity(id,value) {
-  const style = styleElements.get(id);
-  const v = String(Math.round(value*1000)/1000);
-  if (style.opacity !== v) style.opacity = v;
-}
-function move(id,x,y,scale=1,rotate=0) {
-  styleElements.get(id).transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + scale.toFixed(3) + ") rotate(" + rotate.toFixed(2) + "deg)";
-}
-function atTime(keyframes,at) {
-  if (at <= keyframes[0][0]) return keyframes[0].slice(1);
-  for (let index=1; index<keyframes.length; index+=1) {
-    const next = keyframes[index];
-    if (at <= next[0]) {
-      const previous = keyframes[index-1];
-      const t = ramp(at,previous[0],next[0]);
-      return next.slice(1).map((value,slot) => blend(previous[slot+1],value,t));
-    }
-  }
-  return keyframes[keyframes.length-1].slice(1);
-}
-
-const wideCamera = [
-  [0,560,265,1], [1.15,528,272,1.05], [2.68,377,274,1.23],
-  [3.48,377,274,1.23], [4.95,676,276,1.20], [5.70,607,259,1.12], [5.87,607,259,1.12],
-  [6.55,623,251,1.11], [7.36,680,246,1.25], [8.5,686,269,1.27],
-  [9.77,684,271,1.26], [10.6,684,271,1.26], [11.24,730,324,1.29], [12.55,781,273,1.17],
-  [13.48,798,280,1.22], [15.54,798,280,1.22], [16.35,778,281,1.17],
-  [17.75,705,275,1.17], [19.6,695,268,1.13]
-];
-const compactCamera = [
-  [0,304,258,1.01], [1.2,365,278,1.04], [2.64,309,263,1.17],
-  [3.48,309,263,1.17], [4.86,490,276,1.14], [5.55,501,259,1.13], [5.87,501,259,1.13],
-  [6.58,647,255,1.00], [7.34,798,212,1.22], [8.7,833,264,1.17],
-  [10.22,837,282,1.11], [10.6,837,282,1.11], [11.34,822,341,1.16], [12.6,810,270,1.03],
-  [14.89,810,285,1.01], [16.25,811,273,1.02], [17.55,476,265,1.04], [19.6,470,263,1.04]
-];
-
-function center(id,x=.5,y=.5) {
-  let element = $(id);
-  let lx = element.offsetWidth*x;
-  let ly = element.offsetHeight*y;
-  while (element && element !== world) {
-    lx += element.offsetLeft + element.clientLeft;
-    ly += element.offsetTop + element.clientTop;
-    element = element.offsetParent;
-  }
-  return [lx,ly];
-}
-function setupAnchors() {
-  anchors = {
-    artwork: center("source-art", .9, .43),
-    newAsset: center("gallery-new", .53, .37),
-    classify: center("classify-control", .53, .51),
-    confirm: center("confirm-label"),
-    handoff: center("handoff-control"),
-    message: center("agent-message", .52, .49),
-    read: center("trace-search", .34, .43),
-    write: center("trace-edit", .41, .45)
+  // Fast approaches and transfers, longer holds on confirmation, metadata, and the final receipt.
+  const paced = sequence => sequence.map(([cue, duration]) => ({ ...cue, duration }));
+  const captureReel = paced([[openSource, 570], [aim, 1060], [lock, 1530], [confirm, 550], [transfer, 780], [intake, 1380]]);
+  const classifyReel = paced([[inspect, 780], [queue, 970], [scan, 760], [palette, 1360], [classify, 1130], [results, 970]]);
+  const collaborateReel = paced([[select, 800], [send, 640], [board, 1190], [mark, 1120], [draft, 960], [wait, 960], [reply, 1570], [handoff, 1240], [saved, 1290]]);
+  const reels = {
+    capture: captureReel, "capture-guide": [...captureReel, source, audio], vault: [intake, source, palette],
+    gallery: [intake, filter, results, select], classify: classifyReel, collaborate: collaborateReel,
+    video: [playback, range, frame, compare], work: [work, saved, exportPreview], handoff: [board, reply, handoff, work],
   };
-}
-function asyncClip() {
-  const live = activeClip !== null && inView && !document.hidden && !reduced;
-  const liveState = String(live);
-  if (world.dataset.live !== liveState) world.dataset.live = liveState;
-  const shouldPlay = source === "video" && live && time < 4.35;
-  if (shouldPlay && film.paused) film.play().catch(() => {});
-  if (!shouldPlay && !film.paused) film.pause();
-}
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    asyncClip();
-  }, { threshold: .05 }).observe(theater);
-}
-document.addEventListener("visibilitychange", asyncClip);
+  const pad = number => String(number).padStart(2, "0");
+  const dialog = document.querySelector(".simulation-dialog");
+  const dialogStage = new Stage(dialog.querySelector("[data-dialog-screen]"));
+  new Stage(document.querySelector("[data-hero-scene]")).render("studio", "reply", t("Mnemo 協作台模擬演示", "Mnemo 协作台模拟演示", "Simulation of the Mnemo collaboration studio"), null);
 
-function displaySource(kind) {
-  source = kind;
-  selected = Object.fromEntries(Object.entries(assets[kind]).map(([key, value]) => [
-    key, Array.isArray(value) ? value.map(label => mnemoText(label)) : mnemoText(value)
-  ]));
-  world.dataset.kind = kind;
-  world.style.setProperty("--asset-tint",selected.tint);
-  fields.forEach((nodes,key)=>nodes.forEach(node=>{node.textContent=selected[key];}));
-  const imageOnly = kind === "image" || kind === "file";
-  $("source-image").hidden = !imageOnly;
-  if (imageOnly) $("source-image").src = "./assets/" + selected.file;
-  film.hidden = kind !== "video";
-  if (kind === "video") film.currentTime = 0;
-  $("source-wave").hidden = kind !== "audio";
-  $("source-note").hidden = kind !== "text";
-  for (const stem of ["new","inspect","project","flight"]) {
-    const img = $(stem+"-image");
-    img.hidden = !selected.file;
-    if (selected.file) img.src = "./assets/" + selected.file;
-    $(stem+"-symbol").textContent = selected.symbol;
-  }
-  $("gallery-meta").textContent = selected.provenance;
-  $("inspect-kind").textContent = selected.provenance;
-  $("confirm-label").textContent = selected.confirm;
-  $("agent-path").textContent = mnemoText("取得「{title}」的本機原檔", { title: selected.title });
-  $("command").textContent = [
-    '$asset = (mnemo search "'+selected.title+'" --tag "'+selected.tags[0]+'" --json | ConvertFrom-Json).data.items[0]',
-    'mnemo export-path $asset.id --json',
-    'mnemo tag $asset.id --add "'+projectTag+'" --revision $asset.revision --request-id "tag-exhibition-01" --json'
-  ].join("\n");
-  for (const button of document.querySelectorAll("[data-source]")) {
-    button.setAttribute("aria-pressed",String(button.dataset.source === source));
-  }
-  shownMetadata = "";
-  currentCue = -1;
-  setupAnchors();
-  asyncClip();
-}
+  class SimulationPlayer {
+    constructor(element) {
+      this.screen = element.querySelector("[data-screen]");
+      this.stage = new Stage(this.screen);
+      this.button = element.querySelector("[data-play]");
+      this.number = element.querySelector("[data-number]");
+      this.title = element.querySelector("[data-title]");
+      this.copy = element.querySelector("[data-copy]");
+      this.steps = element.querySelector("[data-steps]");
+      this.progress = element.querySelector("[data-progress]");
+      if (this.progress) this.progress.parentElement.hidden = false;
+      this.playing = false;
+      this.timer = 0;
+      this.started = false;
+      this.button.addEventListener("click", () => this.playing ? this.pause() : this.play());
+      element.querySelector("[data-expand]").addEventListener("click", () => {
+        this.pause();
+        const current = this.shots[this.index];
+        dialog.showModal();
+        dialogStage.render(current.scene, current.state, current.title, null);
+      });
+      element.querySelector("[data-controls]").hidden = false;
+      this.select(element.dataset.initial);
+    }
 
-function metadata(phase,project) {
-  const key = phase + "/" + source;
-  if (shownMetadata !== key) {
-    shownMetadata = key;
-    $("category-path").textContent = phase === "classified" ? selected.category : mnemoText("尚未分類");
-    $("asset-note").textContent = phase === "classified" ? selected.note : mnemoText("等待整理");
-    $("class-job").textContent = mnemoText(phase === "classified" ? "已寫回" : phase === "analyzing" ? "正在分類…" : "");
-    $("tags").replaceChildren();
-    if (phase === "classified") {
-      for (const label of selected.tags) {
-        const tag = document.createElement("span");
-        tag.textContent = "#" + label;
-        $("tags").append(tag);
+    select(name, { start = false, restart = false } = {}) {
+      if (this.name === name && !restart) return;
+      this.pause();
+      this.name = name;
+      this.shots = reels[name];
+      this.started = start;
+      this.playing = start;
+      this.totalDuration = this.shots.reduce((sum, cue) => sum + cue.duration, 0);
+      this.steps.replaceChildren(...this.shots.map((frame, index) => {
+        const item = document.createElement("li");
+        const step = document.createElement("button");
+        step.type = "button";
+        step.textContent = frame.title;
+        step.addEventListener("click", () => {
+          this.pause();
+          this.started = true;
+          this.show(index, true);
+        });
+        item.append(step);
+        return item;
+      }));
+      this.show(0, start);
+    }
+
+    show(index, animate = false) {
+      const frame = this.shots[index];
+      this.index = index;
+      this.finished = false;
+      this.remaining = frame.duration;
+      this.number.textContent = `${pad(index + 1)} / ${pad(this.shots.length)}`;
+      this.title.textContent = frame.title;
+      this.copy.textContent = frame.copy;
+      [...this.steps.querySelectorAll("button")].forEach((step, i) => {
+        if (i === index) step.setAttribute("aria-current", "step");
+        else step.removeAttribute("aria-current");
+      });
+      this.stage.render(frame.scene, frame.state, frame.title, frame.focus, animate && !reduced.matches, frame.duration);
+      this.updateButton();
+      if (this.playing) this.schedule();
+      else this.updateProgress();
+    }
+
+    updateProgress(animate = false) {
+      if (!this.progress || !this.shots) return;
+      this.progressMotion?.cancel();
+      const before = this.shots.slice(0, this.index).reduce((sum, cue) => sum + cue.duration, 0);
+      const end = before + this.shots[this.index].duration;
+      const middle = end - this.remaining;
+      const scale = milliseconds => `scaleX(${milliseconds / this.totalDuration})`;
+      this.progress.style.transform = scale(animate ? end : middle);
+      if (animate) {
+        this.progressMotion = this.progress.animate([{ transform: scale(middle) }, { transform: scale(end) }], { duration: this.remaining });
       }
     }
-  }
-  if (shownProject !== project) {
-    shownProject = project;
-    $("gallery-search").textContent = project ? "#" + projectTag : mnemoText("搜尋標題、作者或標籤⋯");
-  }
-}
 
-function paintCamera(at) {
-  const compact = viewport.compact;
-  let [x,y,zoom] = atTime(compact ? compactCamera : wideCamera,at);
-  const helper = !["image","file"].includes(source);
-  if (at < 4.9 && (helper || source === "file")) {
-    const drift = ramp(at,1.03,2.62)*(1-ramp(at,3.37,4.9));
-    x += drift * (compact ? 126 : 114);
-    zoom -= drift*.11;
-  }
-  const base = compact
-    ? Math.min(viewport.width/525,viewport.height/469)
-    : Math.min(viewport.width/1120,viewport.height/530);
-  const scale = (base*zoom).toFixed(4);
-  world.style.transform = "scale("+scale+") translate3d(" + (-x).toFixed(2)+"px,"+(-y).toFixed(2)+"px,0)";
-}
+    schedule() {
+      clearTimeout(this.timer);
+      this.deadline = performance.now() + this.remaining;
+      this.updateProgress(true);
+      this.timer = setTimeout(() => {
+        this.timer = 0;
+        if (this.index + 1 < this.shots.length) this.show(this.index + 1, true);
+        else {
+          this.playing = false;
+          this.finished = true;
+          this.remaining = 0;
+          this.updateProgress();
+          this.updateButton();
+          this.onFinish?.();
+        }
+      }, this.remaining);
+    }
 
-function paintWindows(at) {
-  const browserExit = ramp(at,3.98,4.88);
-  const galleryExit = ramp(at,5.92,6.62);
-  const agentEntry = ramp(at,11.60,12.27);
-  const end = ramp(at,16.41,17.05);
-  opacity("source-window", 1-browserExit);
-  opacity("vault-window", clamp(1-galleryExit+end));
-  opacity("inspector", galleryExit*(1-end));
-  opacity("agent-window", agentEntry*(1-end));
-  if (!reduced) {
-    move("source-window", -62*browserExit, -11*browserExit, 1-.036*browserExit);
-    move("inspector", -18*agentEntry, 13*(1-galleryExit), 1);
-    move("agent-window", 42*(1-agentEntry), 17*(1-agentEntry), .97+.03*agentEntry);
-    move("vault-window", -133*end, -14*end, 1);
-  } else {
-    for (const id of ["source-window","vault-window","inspector","agent-window"]) {
-      styleElements.get(id).transform = id === "vault-window" && end === 1 ? "translate(-133px,-14px)" : "";
+    play() {
+      if (reduced.matches || this.playing) return;
+      this.playing = true;
+      if (!this.started || this.finished) {
+        this.started = true;
+        this.show(0, true);
+      } else {
+        this.screen.getAnimations({ subtree: true }).forEach(animation => animation.play());
+        this.schedule();
+        this.updateButton();
+      }
+    }
+
+    pause() {
+      if (this.timer) this.remaining = Math.max(0, this.deadline - performance.now());
+      clearTimeout(this.timer);
+      this.timer = 0;
+      this.playing = false;
+      this.screen.getAnimations({ subtree: true }).forEach(animation => animation.pause());
+      this.updateProgress();
+      this.updateButton();
+    }
+
+    updateButton() {
+      const icon = document.createElement("span");
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = this.playing ? "Ⅱ" : this.finished ? "↻" : "▶";
+      this.button.replaceChildren(icon, document.createTextNode(mnemoText(this.playing ? "暫停動畫" : this.finished ? "重播動畫" : "播放動畫")));
+      this.button.hidden = reduced.matches;
     }
   }
-  opacity("gallery-new", ramp(at,4.22,4.68)*(1-ramp(at,16.30,17.05)));
-  opacity("project-card", ramp(at,16.82,17.42));
-  opacity("agent-message", ramp(at,11.96,12.25));
-  for (const [id,start] of [["trace-search",12.77],["trace-path",13.76],["trace-edit",14.78]]) {
-    const reveal = ramp(at,start,start+.32);
-    opacity(id,reveal);
-    if (!reduced) move(id,14*(1-reveal),0);
+
+  const main = new SimulationPlayer(document.querySelector('[data-player="main"]'));
+  const guide = new SimulationPlayer(document.querySelector('[data-player="guide"]'));
+  const players = [main, guide];
+  const mainLinks = [...document.querySelectorAll("[data-reel]")];
+  const guideLinks = [...document.querySelectorAll("[data-feature]")];
+  const flow = document.querySelector("[data-flow]");
+  let playEntireFlow = false;
+
+  function inView(screen) {
+    const rect = screen.getBoundingClientRect();
+    return Math.min(rect.bottom, innerHeight) - Math.max(0, rect.top) >= rect.height * .48;
   }
-  opacity("copy-handoff",ramp(at,10.60,10.92));
-  const strategy = ramp(at,6.13,6.47)*(1-ramp(at,7.29,7.69));
-  opacity("strategy-panel",strategy);
-  move("strategy-panel",0,6*(1-strategy));
-  const scanning = interval(at,7.21,8.58);
-  scan.opacity = at > 7.21 && at < 8.58 ? String(.83-.31*scanning) : "0";
-  scan.transform = "translateY("+(271*scanning).toFixed(1)+"px)";
-}
 
-function getOrb(at) {
-  const beginX = viewport.compact ? 471 : 610;
-  const beginY = 343;
-  const pulled = ramp(at,1.35,2.54);
-  const x = source === "image" ? blend(beginX,anchors.artwork[0],pulled) : beginX;
-  const y = source === "image" ? blend(beginY,anchors.artwork[1],pulled) : beginY;
-  return [x,y,beginX,beginY];
-}
-
-function paintCapture(at) {
-  const [x,y] = getOrb(at);
-  const exit = ramp(at,4.02,4.73);
-  const confirm = ramp(at,3.56,3.95);
-  const settle = ramp(at,3.92,4.5);
-  const scale = reduced ? 1 : 1 - .12*confirm*(1-settle) + .12*settle*(1-exit);
-  opacity("capture-orb",1-exit);
-  move("capture-orb",x-37.5,y-37.5,scale);
-  const open = ramp(at,source === "image" ? 2.50 : 1.48,source === "image" ? 2.77 : 1.82);
-  const showPopover = open*(1-ramp(at,3.55,3.86));
-  opacity("capture-popover",showPopover);
-  move("capture-popover",x-32,y+43+8*(1-showPopover));
-  const strength = ramp(at,3.54,3.8)*(1-ramp(at,4.02,4.66));
-  tint.opacity = String(.64*strength);
-  rim.opacity = String(source === "text" ? 0 : .75*showPopover);
-  opacity("orb-wave",source === "audio" ? ramp(at,1.94,2.28)*(1-ramp(at,3.45,3.65)) : 0);
-  const travel = ramp(at,3.66,4.54);
-  const receipt = ramp(at,4.4,4.65)*(1-ramp(at,5.36,5.72));
-  const dest = anchors.newAsset;
-  opacity("capture-receipt",receipt);
-  move("capture-receipt",dest[0]-66,363-9*receipt);
-  const pickingFile = source === "file" && at >= 1.46 && at < 3.53;
-  const from = source === "image" ? [x,y] : [x-25,y-27];
-  if (pickingFile) {
-    const drag = ramp(at,1.46,3.1);
-    move("flight",blend(anchors.artwork[0]-80,x-60,drag),blend(anchors.artwork[1]-55,y-67,drag),.40,7-12*drag);
-    opacity("flight",ramp(at,1.46,1.69)*.85);
-  } else {
-    const arc = reduced ? 0 : Math.sin(travel*Math.PI)*43;
-    move("flight",blend(from[0]-60,dest[0]-60,travel),blend(from[1]-68,dest[1]-68,travel)-arc,.45+.36*travel, -14*(1-travel));
-    opacity("flight",ramp(at,3.64,3.82)*(1-ramp(at,4.42,4.55)));
-  }
-}
-
-function paintCursor(at) {
-  const [x,y,beginX,beginY] = getOrb(at);
-  const image = source === "image";
-  const file = source === "file";
-  const c = anchors.classify;
-  const h = anchors.handoff;
-  const keys = [
-    [0,beginX+97,beginY+41], [.55,beginX+89,beginY+43],
-    [1.39,file ? anchors.artwork[0]-18 : beginX-9,file ? anchors.artwork[1] : beginY+2],
-    [2.57,image ? anchors.artwork[0]-9 : beginX+1,image ? anchors.artwork[1]+2 : beginY+3],
-    [2.86,x-8,y+4], [3.51,x-32+anchors.confirm[0],y+43+anchors.confirm[1]],
-    [4.16,anchors.newAsset[0]+39,anchors.newAsset[1]+58],
-    [5.43,anchors.newAsset[0],anchors.newAsset[1]+20], [5.87,anchors.newAsset[0],anchors.newAsset[1]+20],
-    [6.34,c[0]-70,c[1]+37],[7.19,c[0],c[1]],
-    [8.26,c[0]+31,c[1]+12],[9.58,c[0]+27,c[1]+100],[10.6,c[0]+27,c[1]+100],
-    [11.08,h[0],h[1]],[11.79,h[0],h[1]],
-    [12.34,anchors.message[0],anchors.message[1]],[13.28,anchors.read[0],anchors.read[1]+4],
-    [15.04,anchors.write[0]+11,anchors.write[1]], [16.37,anchors.write[0]+8,anchors.write[1]+17],
-    [17.25,677,124], [18.60,649,166]
-  ];
-  const [cx,cy] = atTime(keys,at);
-  const times = [1.39,3.55,5.45,7.20,11.1,12.33,15.03,17.30];
-  let halo = 0;
-  for (const step of times) {
-    if (at >= step && at <= step+.36) halo = 1-interval(at,step,step+.36);
-  }
-  if (reduced) halo = 0;
-  clickHalo.opacity = String(.93*halo);
-  clickHalo.transform = "scale("+(1.55-.87*halo).toFixed(3)+")";
-  move("cursor",cx,cy);
-  opacity("cursor", (1-ramp(at,18.6,19.2))*(.81+.19*ramp(at,.18,.6)));
-}
-
-function readCue(at) {
-  let index = 0;
-  while (index+1 < captions.length && captions[index+1][0] <= at) index += 1;
-  return index;
-}
-function renderCue(index) {
-  if (currentCue === index) return;
-  currentCue = index;
-  const [,chapter,body] = captions[index];
-  const title = mnemoText(chapters[chapter].name);
-  const description = selected[body] || mnemoText(body);
-  $("caption-title").textContent = title;
-  $("caption-copy").textContent = description;
-  theater.setAttribute("aria-label", title + " · " + description);
-  for (const link of chapterLinks) {
-    if (link.dataset.jump === chapter) link.setAttribute("aria-current","location");
-    else link.removeAttribute("aria-current");
-  }
-}
-
-function setTime(next) {
-  const previous = time;
-  time = Math.min(duration, Math.max(0,next));
-  const cue = readCue(time);
-  const at = reduced ? restFrames[cue] : time;
-  const scene = at < 4.30 ? "source" : at < 6.25 ? "gallery" : at < 11.93 ? "inspect" : at < 16.87 ? "external" : "project";
-  const beat = source === "audio" && at >= 1.96 && at < 3.57 ? "recording"
-    : at >= 2.51 && at < 3.59 ? "lock"
-    : at >= 7.18 && at < 8.63 ? "analyzing" : "";
-  if (world.dataset.scene !== scene) world.dataset.scene = scene;
-  if (world.dataset.beat !== beat) world.dataset.beat = beat;
-  const policy = at >= 7.16 ? "chosen" : "pending";
-  if (world.dataset.policy !== policy) world.dataset.policy = policy;
-  paintCamera(at);
-  paintWindows(at);
-  paintCapture(at);
-  paintCursor(at);
-  metadata(at >= 8.62 ? "classified" : at >= 7.20 ? "analyzing" : "unclassified",at >= 16.86);
-  renderCue(cue);
-  if (source === "video" && (previous < 4.35) !== (time < 4.35)) asyncClip();
-}
-
-function geometry() {
-  viewport = { width:theater.clientWidth, height:theater.clientHeight, compact:theater.clientWidth < 650 };
-  theater.dataset.compact = String(viewport.compact);
-  setupAnchors();
-  setTime(time);
-}
-const observer = new ResizeObserver(geometry);
-observer.observe(theater);
-
-function showResult(index) {
-  presentedChapter = index;
-  setTime(index < 0 ? 0 : chapterClips[index].end);
-  asyncClip();
-}
-
-function stopClip() {
-  if (!activeClip) return;
-  activeClip = null;
-  cancelAnimationFrame(playbackFrame);
-  playbackFrame = 0;
-  asyncClip();
-}
-
-function playFrame(now) {
-  const clip = activeClip;
-  if (!clip) return;
-  const next = storyboardTime(clip,(now - clip.startedAt) / 1000);
-  setTime(next);
-  if (next === clip.end) {
-    stopClip();
-    followScroll();
-  } else {
-    playbackFrame = requestAnimationFrame(playFrame);
-  }
-}
-
-function startClip(index, clip = chapterClips[index]) {
-  if (reduced) {
-    showResult(index);
-    return;
-  }
-  presentedChapter = index;
-  activeClip = { ...clip, startedAt: performance.now() };
-  setTime(activeClip.start);
-  asyncClip();
-  playbackFrame = requestAnimationFrame(playFrame);
-}
-
-function followScroll() {
-  if (sourcePlayback || activeClip || requestedChapter === presentedChapter) return;
-  if (reduced || requestedChapter < presentedChapter) showResult(requestedChapter);
-  else startClip(presentedChapter + 1);
-}
-
-function scanChapterMarkers() {
-  // Scroll selects a chapter. Its camera and cursor advance only on the playback clock.
-  const trigger = Math.min(62, theater.clientHeight * .08);
-  const tops = chapterMarkers.map(marker => marker.getBoundingClientRect().top);
-  while (requestedChapter + 1 < tops.length && tops[requestedChapter + 1] <= trigger) {
-    requestedChapter += 1;
-  }
-  while (requestedChapter >= 0 && tops[requestedChapter] > trigger + 24) {
-    requestedChapter -= 1;
-  }
-  if (sourcePlayback) {
-    if (requestedChapter < 0 || tourPin.getBoundingClientRect().bottom <= 0) {
-      sourcePlayback = false;
-      stopClip();
-      showResult(requestedChapter);
+  function choose(links, link, player, isGuide = false) {
+    for (const option of links) {
+      if (option === link) option.setAttribute("aria-current", "location");
+      else option.removeAttribute("aria-current");
+      if (isGuide) document.getElementById(option.hash.slice(1)).hidden = option !== link;
     }
-    return;
+    player.select(link.dataset[isGuide ? "feature" : "reel"]);
+    if (inView(player.screen) && !player.started) player.play();
   }
-  followScroll();
-}
 
-function scheduleScrollScan() {
-  if (scrollFrame) return;
-  scrollFrame = requestAnimationFrame(() => {
-    scrollFrame = 0;
-    scanChapterMarkers();
-  });
-}
-document.addEventListener("scroll",scheduleScrollScan,{passive:true});
-window.addEventListener("resize",scheduleScrollScan,{passive:true});
-
-function jumpToChapter(index, focus = true) {
-  stopClip();
-  sourcePlayback = false;
-  requestedChapter = index;
-  chapterMarkers[index].scrollIntoView({ block:"start", behavior:"instant" });
-  if (focus) tour.focus({preventScroll:true});
-  startClip(index);
-}
-
-for (const control of document.querySelectorAll("[data-jump]")) {
-  control.addEventListener("click",event=>{
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    jumpToChapter(chapterIds.indexOf(control.dataset.jump));
-  });
-}
-for (const control of document.querySelectorAll("[data-source]")) {
-  control.addEventListener("click",()=>{
-    stopClip();
-    sourcePlayback = true;
-    const stageTop = tourPin.getBoundingClientRect().top;
-    if (stageTop > 1) chapterMarkers[0].scrollIntoView({ block:"start", behavior:"instant" });
-    if (stageTop < -1) chapterMarkers[lastChapter].scrollIntoView({ block:"start", behavior:"instant" });
-    displaySource(control.dataset.source);
-    startClip(lastChapter, fullClip);
-  });
-}
-
-function applyMotion() {
-  document.documentElement.dataset.reduced = String(reduced);
-  $("motion").setAttribute("aria-pressed",String(reduced));
-  $("motion").textContent = mnemoText(reduced ? "恢復動態" : "減少動態");
-  if (reduced) {
-    stopClip();
-    showResult(sourcePlayback ? lastChapter : requestedChapter);
+  function bind(links, player, isGuide) {
+    links.forEach(link => link.addEventListener("click", event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      if (!isGuide) playEntireFlow = false;
+      choose(links, link, player, isGuide);
+    }));
   }
-  geometry();
-}
-$("motion").addEventListener("click",()=>{
-  motionChosen = true;
-  reduced = !reduced;
-  applyMotion();
-});
-media.addEventListener("change",()=>{
-  if (!motionChosen) { reduced = media.matches; applyMotion(); }
-});
-$("theme").addEventListener("click",()=>{
-  const dark = document.documentElement.dataset.theme !== "dark";
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  const button = $("theme");
-  button.setAttribute("aria-pressed",String(dark));
-  button.setAttribute("aria-label", mnemoText(dark ? "切換紙白" : "切換暗房"));
-  button.lastElementChild.textContent = mnemoText(dark ? "紙白" : "暗房");
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#171411" : "#ffffff";
-});
-$("theme").setAttribute("aria-label", mnemoText("切換暗房"));
-displaySource("image");
-applyMotion();
-const linkedChapter = chapterIds.indexOf(location.hash.slice(1));
-if (linkedChapter >= 0) jumpToChapter(linkedChapter,false);
-else scheduleScrollScan();
+
+  function followHash() {
+    const mainLink = mainLinks.find(link => link.hash === location.hash);
+    const guideLink = guideLinks.find(link => link.hash === location.hash);
+    if (mainLink) choose(mainLinks, mainLink, main);
+    if (guideLink) choose(guideLinks, guideLink, guide, true);
+  }
+
+  bind(mainLinks, main, false);
+  bind(guideLinks, guide, true);
+  choose(guideLinks, guideLinks.find(link => link.hash === location.hash) || guideLinks[0], guide, true);
+  followHash();
+  window.addEventListener("hashchange", followHash);
+
+  function startFlowChapter(link) {
+    for (const option of mainLinks) {
+      if (option === link) option.setAttribute("aria-current", "location");
+      else option.removeAttribute("aria-current");
+    }
+    main.select(link.dataset.reel, { start: true, restart: true });
+  }
+
+  flow.hidden = reduced.matches;
+  flow.addEventListener("click", () => {
+    playEntireFlow = true;
+    startFlowChapter(mainLinks[0]);
+    if (!inView(main.screen)) main.screen.scrollIntoView({ block: "center" });
+  });
+  main.onFinish = () => {
+    if (!playEntireFlow) return;
+    const next = mainLinks[mainLinks.findIndex(link => link.dataset.reel === main.name) + 1];
+    if (next) startFlowChapter(next);
+    else playEntireFlow = false;
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const player = players.find(item => item.screen === entry.target);
+        if (!entry.isIntersecting) player.pause();
+        else if (entry.intersectionRatio >= .48 && !player.started) player.play();
+      }
+    }, { threshold: [0, .48] });
+    players.forEach(player => observer.observe(player.screen));
+  }
+  reduced.addEventListener("change", () => {
+    playEntireFlow = false;
+    flow.hidden = reduced.matches;
+    players.forEach(player => { player.pause(); player.show(player.index); });
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) players.forEach(player => player.pause()); });
+
+  const theme = document.getElementById("theme");
+  theme.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    theme.setAttribute("aria-pressed", String(dark));
+    theme.lastElementChild.textContent = mnemoText(dark ? "紙白" : "暗房");
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#1b1815" : "#f7f5ef";
+  });
+})();
