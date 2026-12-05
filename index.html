@@ -6,20 +6,20 @@
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="透過原創素材與模擬動畫，了解 Mnemo 如何收集設計素材、讓 Agent 整理，並在同一張板上協作。">
+  <meta name="description" content="透過原創示例了解 Mnemo Windows 版的網頁採集、素材庫、Agent 整理與協作。">
   <meta property="og:title" content="Mnemo Design Vault｜Windows 本機設計素材庫">
-  <meta property="og:description" content="透過原創素材與模擬動畫，了解 Mnemo 如何收集設計素材、讓 Agent 整理，並在同一張板上協作。">
+  <meta property="og:description" content="透過原創示例了解 Mnemo Windows 版的網頁採集、素材庫、Agent 整理與協作。">
   <meta property="og:image" content="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/assets/demo/observatory.webp">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://h42sr92nk8-cmyk.github.io/mnemo-design-vault-site/">
   <link rel="icon" type="image/png" href="./mnemo-logo.png">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="Mnemo Agent 文件索引">
-  <link rel="stylesheet" href="./style.css?v=20261205-plan">
-  <link rel="stylesheet" href="./simulation.css?v=20261205">
+  <link rel="stylesheet" href="./style.css?v=20261205-audit">
+  <link rel="stylesheet" href="./simulation.css?v=20261205-audit">
   <title>Mnemo Design Vault｜Windows 本機設計素材庫</title>
-  <script src="./i18n.js?v=20261205-plan" defer></script>
-  <script src="./simulation.js?v=20261205" defer></script>
-  <script src="./showcase.js?v=20261205" defer></script>
+  <script src="./i18n.js?v=20261205-audit" defer></script>
+  <script src="./simulation.js?v=20261205-audit" defer></script>
+  <script src="./showcase.js?v=20261205-audit" defer></script>
   <script src="./agent-setup.js" defer></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <div class="hero-copy">
       <p class="product-type">Windows 本機設計素材庫</p>
       <h1 id="title">收下素材，<br>一起做作品。</h1>
-      <p class="hero-desc">眼前的圖像、影片和聲音，收進一座本機庫。把參考排在同一張板上，和 Agent 指著畫面討論，再保存成可以接著改的作品。</p>
+      <p class="hero-desc">把圖像、影片與聲音收進本機素材庫，在協作台指著參考與 Agent 討論，也能開啟作品、編輯並儲存新版。</p>
       <div class="actions">
         <a class="primary" href="#film">看操作演示 <span aria-hidden="true">↓</span></a>
         <a class="secondary" href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/latest/download/Mnemo-Windows-x64-base.zip">下載 Windows x64</a>
@@ -54,7 +54,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="film-title">從收進來，到做下去。</h2>
-        <p>沿用 Mnemo 桌面布局，以原創素材模擬三段操作。</p>
+        <p>依照 Windows v0.1.2 的操作流程，以原創素材和簡化介面示意。</p>
       </div>
       <div class="reel-toolbar"><nav class="reel-nav" aria-label="動畫章節">
         <a id="capture" href="#capture" data-reel="capture" aria-current="location"><span>01</span>無界抓</a>
@@ -80,7 +80,7 @@
   <section class="guide wrap" id="features" aria-labelledby="features-title">
     <div class="section-head">
       <h2 id="features-title">功能介紹</h2>
-      <p>先讀它能做什麼，再看實際操作發生在哪裡。</p>
+      <p>以 Windows v0.1.2 為準。瀏覽器採集需要配對擴充；內建 Agent 與轉寫需先完成相應設定。</p>
     </div>
     <nav class="feature-index" aria-label="功能目錄">
       <a href="#feature-capture" data-feature="capture-guide" aria-current="location">採集</a>
@@ -89,17 +89,17 @@
       <a href="#feature-organize" data-feature="classify">Agent 整理</a>
       <a href="#feature-board" data-feature="board-guide">拼接板</a>
       <a href="#feature-video" data-feature="video">影片分析</a>
-      <a href="#feature-work" data-feature="work">作品與匯出</a>
-      <a href="#feature-agent" data-feature="handoff">外部接手</a>
+      <a href="#feature-work" data-feature="work">作品編輯</a>
+      <a href="#feature-agent" data-feature="handoff">Harness 交接</a>
     </nav>
     <div class="feature-copy">
       <article id="feature-capture">
         <h3>看到就收下</h3>
-        <p>用玻璃浮球取網頁原圖、GIF 或影片。檔案可拖入，文字可從剪貼板收取，Windows 正在播放的聲音則可直接內錄。</p>
+        <p>配對 Chromium 擴充後，可從支援的網頁收集媒體。也能拖放本機檔案、從剪貼簿直接收下文字，或內錄 Windows 播放的聲音。</p>
       </article>
       <article id="feature-vault">
         <h3>原檔留在你選的地方</h3>
-        <p>素材留在自選的本機資料夾。詳情可回查原檔、出處和主色，增強版本可以另存，倉庫也可以搬移。</p>
+        <p>素材存在你選的本機資料夾。詳情可查看檔案規格及已保存的來源，設定中可以切換既有倉庫或搬移倉庫。</p>
       </article>
       <article id="feature-gallery">
         <h3>從畫面找回素材</h3>
@@ -107,23 +107,23 @@
       </article>
       <article id="feature-organize">
         <h3>讓 Agent 整理你收的東西</h3>
-        <p>Agent 可以補上分類、標籤與設計筆記。新素材可手動處理，也能按自訂數量或時間集中整理，再沿標籤回到對應畫面。</p>
+        <p>設定整理模型後，可對原圖手動發起整理，並查看寫回的分類、標籤與筆記。設定頁也提供批次整理的觸發條件。</p>
       </article>
       <article id="feature-board">
         <h3>和 Agent 一起看這張板</h3>
-        <p>把參考排在同一張板上，對畫面插針、框選，或在影片圈一個時間區間。每個標記可以附上自己的問題。</p>
+        <p>把選中的素材帶入協作視窗，可在圖片上插針或框選，再用文字指出要討論的位置。選中影片時可指定時間區間。</p>
       </article>
       <article id="feature-video">
         <h3>找到影片裡值得看的瞬間</h3>
-        <p>影片詳情會顯示清楚的代表幀，點一下回到原片時間。要細看轉場、回彈或停頓，可以圈選區間，用更密集的取樣檢查。</p>
+        <p>從影片詳情的代表幀跳回原片時間。協作台的「動效分析」會列出編號取樣時間點，可以逐項跳轉。</p>
       </article>
       <article id="feature-work">
-        <h3>把討論留成能續編的作品</h3>
-        <p>保存正文、素材順序、來源與修訂版本。把靜圖與字幕渲染成分鏡預演，也能把作品和引用素材一起匯出。</p>
+        <h3>編輯作品並儲存新版</h3>
+        <p>在協作台開啟已有作品，修改標題或正文，再儲存為新版。作品保留既有素材與引用來源。</p>
       </article>
       <article id="feature-agent">
-        <h3>換個 Agent，接著做同一件事</h3>
-        <p>外部 Agent 透過 CLI 或 MCP 讀取同一座庫，找原圖、讀回討論串和目前修訂。外部回覆也能出現在桌面對話裡。</p>
+        <h3>在 Harness 複製交接資料</h3>
+        <p>打開協作台的 Harness 分頁，可複製交接資料或 CLI 提示。已接入的外部工具可透過 CLI 或 MCP 查詢同一座素材庫。</p>
         <a href="#agent-setup">前往 Agent 接入</a>
       </article>
     </div>
@@ -180,7 +180,7 @@
             </div>
             <div class="release-copy">
               <h3><a href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site/releases/tag/frontend-assets-20261204">新版操作演示與功能介紹 <span aria-hidden="true">↗</span></a></h3>
-              <p>用 Mnemo 的桌面布局和原創示例圖演示採集、Agent 分類和協作。完整流程有 21 步，另有 8 項功能介紹可以單獨查看。</p>
+              <p>展示站改用原創示例，提供採集、Agent 分類與協作的分段動畫，也能單獨查看各項功能。</p>
             </div>
           </li>
           <li class="release-item">
@@ -242,7 +242,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-row"><a class="wordmark" href="#top"><strong>Mnemo.</strong></a><span>Windows · MPL-2.0</span><div class="footer-links"><a href="./llms.txt">Agent 文件索引</a><a href="https://github.com/h42sr92nk8-cmyk/mnemo-design-vault-site">GitHub</a></div></div>
-    <p class="credits">《潮汐之光》的圖像、素材資料和對話均為原創演示內容。操作以 Mnemo 的桌面布局模擬。</p>
+    <p class="credits">《潮汐之光》的圖像、素材資料和對話均為原創演示內容。介面為 Windows v0.1.2 操作示意。</p>
   </div>
 </footer>
 <dialog class="simulation-dialog" aria-label="放大演示">
