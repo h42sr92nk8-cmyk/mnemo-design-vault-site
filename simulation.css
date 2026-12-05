@@ -20,6 +20,7 @@
 .sim-button.is-ink { color: #fff; background: #222226; }
 .sim-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .sim-chips span { border-radius: 18px; padding: 4px 8px; font-size: 13px; color: #313744; background: #e7e9ef; white-space: nowrap; }
+.sim-view-tools { display: flex; gap: 8px; align-items: center; margin-top: 15px; }
 .sim-dots { display: flex; align-items: center; gap: 5px; }
 .sim-dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--color); }
 .sim-status { position: absolute; bottom: 15px; left: 50%; translate: -50%; padding: 9px 18px; color: #fff; background: #242429; border-radius: 22px; z-index: 4; white-space: nowrap; }
@@ -106,7 +107,7 @@
 .sim-timeline { height: 9px; position: relative; margin: 7px 5px; border-radius: 7px; background: #d1d3db; }
 .sim-timeline > i { display: block; width: 100%; height: 3px; background: #eeeef3; border-radius: 7px; }
 .sim-timeline > b { position: absolute; top: -4px; left: var(--position); width: 16px; height: 16px; border-radius: 50%; background: #f6f6fa; box-shadow: 0 0 0 1px #737885; }
-.sim-timeline > em { position: absolute; top: -5px; height: 19px; left: 30%; width: 36%; border: 1px solid #6cace0; border-radius: 6px; background: #87b8e17d; }
+.sim-timeline > em { position: absolute; top: -5px; height: 19px; left: var(--range-start, 30%); width: var(--range-width, 36%); border: 1px solid #6cace0; border-radius: 6px; background: #87b8e17d; }
 .sim-video-buttons { padding: 5px 0 4px; }
 .sim-video-buttons > span:last-child:not(.sim-button) { margin-left: auto; color: #4f535c; }
 .sim-frames { margin-top: 9px; padding: 8px 12px; border-radius: 11px; background: var(--sim-surface); }
@@ -129,6 +130,8 @@
 .sim-board-stack img { height: 100%; aspect-ratio: auto; }
 .sim-pin { position: absolute; left: 18.5%; top: 37%; display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid #ebfaff; border-radius: 50%; color: #fff; font-weight: 680; background: #11629b; box-shadow: 0 0 0 3px #71b6e366; }
 .sim-board-assets { display: flex; gap: 5px; margin-top: 80px; border-top: 6px solid #dbdbe0; padding-top: 10px; }
+.sim-box { position: absolute; inset: 38% 16% 16% 35%; border: 2px solid #b7e4ff; border-radius: 5px; box-shadow: 0 0 0 2px #11629b85; }
+.sim-box span { position: absolute; top: -15px; left: -13px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 700; background: #11629b; }
 .sim-chat { display: grid; grid-template-rows: auto auto 1fr auto; align-items: start; min-width: 0; background: #f3f3f6; border-left: 1px solid #dfdfe7; }
 .sim-chat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; padding: 13px; }
 .sim-chat-head strong { font-size: 17px; }
@@ -160,6 +163,32 @@
 .sim-export img.sim-cut-b, .sim-export img.sim-cut-c { position: absolute; inset: 0; opacity: 0; }
 .sim-export > div { position: absolute; bottom: 50px; left: 60px; color: #fff; text-shadow: 0 3px 18px #10202c; }
 .sim-export b { display: block; font-size: 54px; font-weight: 720; }
+
+.sim-comparison { padding: 0 24px; }
+.sim-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sim-comparison-grid article { overflow: hidden; border: 1px solid var(--sim-line); border-radius: 12px; }
+.sim-comparison-grid img { display: block; width: 100%; height: 495px; object-fit: contain; background: #e7e8ed; }
+.sim-comparison-grid article > div { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; }
+.sim-float-panel { position: absolute; top: 152px; right: 78px; width: 445px; padding: 24px; border: 1px solid #e5e9ed; border-radius: 19px; background: #fff; color: #23242a; box-shadow: 0 20px 66px #09151965; }
+.sim-float-panel header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sim-float-panel header b, .sim-terminal > b { font-size: 22px; }
+.sim-float-panel small { color: #4f535c; }
+.sim-float-panel p, .sim-file-item { margin-block: 15px; padding: 12px; border-radius: 9px; background: var(--sim-surface); }
+.sim-float-panel footer { position: relative; display: flex; justify-content: end; margin-top: 15px; }
+.sim-file-item { display: flex; align-items: center; gap: 11px; }
+.sim-file-item img { width: 61px; height: 44px; object-fit: cover; border-radius: 5px; }
+.sim-transcript { display: grid; gap: 8px; padding: 13px; border-radius: 11px; background: #fff; }
+.sim-audio .sim-transcript { margin-top: 16px; }
+.sim-transcript > div { display: grid; grid-template-columns: minmax(7.8em, auto) minmax(0, 1fr); gap: 14px; padding-block: 8px; border-top: 1px solid var(--sim-line); }
+.sim-time, .sim-terminal .sim-transcript > div > span { color: #286189; font: 14px var(--mono); }
+.sim-terminal { max-width: 790px; margin: 32px auto 0; padding: 25px; border: 1px solid var(--sim-line); border-radius: 15px; background: var(--sim-surface); }
+.sim-terminal .sim-transcript { margin-top: 15px; }
+.sim-terminal p { margin-top: 16px; padding: 11px; border-radius: 10px; color: #244657; background: #e4eef3; }
+.sim-settings { display: grid; grid-template-columns: 235px minmax(0, 670px); justify-content: center; gap: 18px; padding-top: 22px; }
+.sim-settings nav, .sim-settings article { display: grid; gap: 12px; align-content: start; padding: 18px; background: var(--sim-surface); border-radius: 12px; }
+.sim-settings .sim-field { font: 17px var(--mono); }
+.sim-settings article > b { font-size: 20px; }
+.sim-settings article .sim-view-tools { margin-top: 0; }
 
 .sim-pointer { position: absolute; left: var(--x); top: var(--y); width: 26px; height: 31px; z-index: 5; pointer-events: none; filter: drop-shadow(0 0 9px #4ca7dc94); }
 .sim-pointer::before, .sim-pointer > i { content: ""; position: absolute; inset: 0; background: white; clip-path: polygon(6% 0%, 96% 65%, 61% 66%, 65% 94%, 48% 100%, 37% 71%, 7% 91%); }
@@ -205,4 +234,5 @@
 .simulation-dialog { width: min(1120px, calc(100% - 24px)); max-width: unset; padding: 8px; background: #2b241f; border: 1px solid #655448; border-radius: 11px; color: #f8f1e8; }
 .simulation-dialog::backdrop { background: #1a1715bd; }
 .simulation-dialog .simulation-stage { border-radius: 6px; }
+.simulation-dialog .dialog-caption { padding: 9px 8px 4px; font-size: 15px; line-height: 1.55; }
 .simulation-dialog button { border: 1px solid #756359; min-height: 44px; margin: 0 0 7px auto; padding: 5px 12px; display: block; background: transparent; border-radius: 8px; }

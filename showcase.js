@@ -36,15 +36,32 @@
   const saved = shot("work", "saved", t("成果保存為新版本", "成果保存为新版本", "Save the work as a revision"), t("分鏡、素材和修改記錄一起存為《潮汐之光》v2。", "分镜、素材和修改记录一起存为《潮汐之光》v2。", "Save the storyboard, references, and changes together as Tidal Light v2."), null);
   const exportPreview = shot("work", "preview", t("播放模擬分鏡預演", "播放模拟分镜预演", "Play the simulated storyboard"), t("從觀測站切到門廊，再沿光帶進入霧面長廊。", "从观测站切到门廊，再沿光带进入雾面长廊。", "Cut from the observatory to the doorway, then follow the light into the fog corridor."), null, 4850);
 
-  // Fast approaches and transfers, longer holds on confirmation, metadata, and the final receipt.
+  const clipboard = shot("capture", "clipboard", t("從剪貼簿暫存一段筆記", "从剪贴板暂存一段笔记", "Preview a clipboard note"), t("貼進一段展場筆記，先預覽文字，再放入靈感購物車。", "贴入一段展场笔记，先预览文字，再放入灵感购物车。", "Preview an exhibition note before adding it to the inspiration cart."), [970, 436, 1.72], 3200);
+  const cart = shot("capture", "cart", t("把原圖與筆記一起入庫", "把原图与笔记一起入库", "Import the image and note together"), t("購物車保留原圖與文字兩件素材。加上「暖色光帶」，再確認整批入庫。", "购物车保留原图与文字两项素材。加上「暖色光带」，再确认整批入库。", "The cart holds the original image and the note. Tag the batch Warm light strip, then import both."), [980, 470, 1.78], 4700);
+  const added = shot("gallery", "cart-imported", t("在畫廊確認整批入庫", "在画廊确认整批入库", "Check the imported batch"), t("畫廊出現觀測站和展場筆記，回執確認已收進一張圖和一段文字。", "画廊出现观测站和展场笔记，回执确认已收进一张图和一段文字。", "The observatory image and exhibition note appear in the gallery. The receipt confirms that both were imported."), [710, 515, 1.23], 3700);
+  const transcript = shot("detail", "transcript", t("從錄音轉成有時間碼的文字", "从录音转成有时间码的文字", "Transcribe the recording"), t("轉寫結果把每句話對應到 00:00–00:03 和 00:03–00:08，方便回到原音訊。", "转写结果把每句话对应到 00:00–00:03 和 00:03–00:08，方便回到原音频。", "The transcript maps both lines to the original recording at 00:00–00:03 and 00:03–00:08."), [454, 373, 1.62], 5000);
+  const vaultSettings = shot("vault", "settings", t("查看目前素材庫的位置", "查看当前素材库的位置", "Find the active vault"), t("在「倉庫與儲存」能看到使用中的資料夾，以及切換和搬移入口。", "在「素材库与存储」能看到使用中的文件夹，以及切换和迁移入口。", "Vault and storage shows the active folder and the controls to switch or move it."), [832, 278, 1.5], 3100);
+  const vaultSwitched = shot("vault", "switched", t("切換到另一座既有素材庫", "切换到另一座已有素材库", "Switch to an existing vault"), t("開啟 Archive 後，使用中的路徑跟著更新。桌面和 CLI 都能讀到目前選擇。", "打开 Archive 后，使用中的路径随之更新。桌面和 CLI 都能读到当前选择。", "After opening Archive, the active path updates for both the desktop app and the CLI."), [795, 290, 1.64], 4300);
+  const compareImages = shot("gallery", "compare", t("並排比較兩張原圖", "并排比较两张原图", "Compare two originals side by side"), t("同時看觀測站的窄光帶與門廊的門框陰影，底部的色票可以對照冷暖。", "同时看观测站的窄光带与门廊的门框阴影，底部的色板可以对照冷暖。", "Compare the observatory’s light slit with the doorway shadow. The palettes below show the shift from cool to warm."), null, 4600);
+  const region = shot("studio", "box", t("框選右圖的門框陰影", "框选右图的门框阴影", "Box the doorway shadow"), t("第一張圖用插針 ①，第二張用框選 ②。兩個標記各自連到原圖上的位置。", "第一张图用插针 ①，第二张用框选 ②。两个标记各自连到原图上的位置。", "Pin ① points to the first image, and box ② marks a region in the second. Both refer back to the originals."), [746, 248, 1.55], 3600);
+  const dense = shot("video", "dense", t("加密取樣看清轉場", "加密采样看清转场", "Sample the transition more closely"), t("在 00:08.600–00:09.420 之間取五個畫面，逐格看亮部如何從門框移到長廊。", "在 00:08.600–00:09.420 之间取五个画面，逐格看亮部如何从门框移到长廊。", "Review five samples between 00:08.600 and 00:09.420 to see the highlight move from the doorway into the corridor."), [460, 612, 1.43], 5200);
+  const exportWork = shot("work", "export", t("核對作品匯出的檔案", "核对作品导出的文件", "Check the exported files"), t("交付資料夾內有分鏡 MP4、字幕、離線展頁和三件引用原檔。", "交付文件夹里有分镜 MP4、字幕、离线展页和三项引用原文件。", "The export folder contains the storyboard MP4, subtitles, an offline showcase, and all three referenced originals."), [622, 324, 1.55], 5000);
+  const external = shot("studio", "external", t("另一個 Agent 接著編輯 v2", "另一个 Agent 接着编辑 v2", "Continue with another agent"), t("外部工作台讀到同一版作品、三件原參考和兩個標記，接著只改第二個鏡頭。", "外部工作台读到同一版作品、三项原参考和两个标记，接着只改第二个镜头。", "The external workspace loads the same revision, three references, and two annotations, then adjusts only shot two."), [640, 315, 1.5], 5000);
+  const sync = shot("studio", "sync", t("外部回覆回到桌面對話", "外部回复回到桌面对话", "See the external reply on the desktop"), t("回到同一個討論串，能看到外部 Agent 對標記 ② 留下的修改建議。", "回到同一个讨论串，能看到外部 Agent 对标记 ② 留下的修改建议。", "Back in the same thread, a new reply gives a suggested change for marker ②."), [1080, 554, 1.68], 5200);
+
+  // Keep the action and the reading hold distinct: the camera settles in under a second.
   const paced = sequence => sequence.map(([cue, duration]) => ({ ...cue, duration }));
-  const captureReel = paced([[openSource, 570], [aim, 1060], [lock, 1530], [confirm, 550], [transfer, 780], [intake, 1380]]);
-  const classifyReel = paced([[inspect, 780], [queue, 970], [scan, 760], [palette, 1360], [classify, 1130], [results, 970]]);
-  const collaborateReel = paced([[select, 800], [send, 640], [board, 1190], [mark, 1120], [draft, 960], [wait, 960], [reply, 1570], [handoff, 1240], [saved, 1290]]);
+  const captureReel = paced([[openSource, 900], [aim, 1300], [lock, 4100], [confirm, 820], [transfer, 1050], [intake, 3900], [source, 4400]]);
+  const classifyReel = paced([[inspect, 1400], [queue, 1350], [scan, 1400], [palette, 4500], [classify, 4500], [filter, 3000], [results, 4000]]);
+  const boardReel = paced([[select, 1750], [send, 950], [board, 2550], [mark, 3600], [region, 4200], [draft, 1950], [wait, 1500], [reply, 5700]]);
+  const collaborateReel = [...boardReel, ...paced([[range, 2700], [dense, 5100], [work, 3000], [saved, 5300], [exportWork, 4500], [handoff, 4500]])];
   const reels = {
-    capture: captureReel, "capture-guide": [...captureReel, source, audio], vault: [intake, source, palette],
-    gallery: [intake, filter, results, select], classify: classifyReel, collaborate: collaborateReel,
-    video: [playback, range, frame, compare], work: [work, saved, exportPreview], handoff: [board, reply, handoff, work],
+    capture: captureReel, "capture-guide": [...captureReel, clipboard, cart, added, audio, transcript],
+    vault: [source, palette, vaultSettings, vaultSwitched],
+    gallery: [intake, filter, results, select, compareImages], classify: classifyReel, collaborate: collaborateReel, "board-guide": boardReel,
+    video: [...paced([[playback, 2400], [range, 3600], [frame, 4800], [compare, 4100]]), dense],
+    work: [work, { ...saved, duration: 5300 }, exportPreview, exportWork],
+    handoff: [board, { ...handoff, duration: 4500 }, external, sync],
   };
   const pad = number => String(number).padStart(2, "0");
   const dialog = document.querySelector(".simulation-dialog");
@@ -70,7 +87,8 @@
         this.pause();
         const current = this.shots[this.index];
         dialog.showModal();
-        dialogStage.render(current.scene, current.state, current.title, null);
+        dialog.querySelector("[data-dialog-caption]").textContent = current.copy;
+        dialogStage.render(current.scene, current.state, current.title, current.focus);
       });
       element.querySelector("[data-controls]").hidden = false;
       this.select(element.dataset.initial);
@@ -109,8 +127,15 @@
       this.title.textContent = frame.title;
       this.copy.textContent = frame.copy;
       [...this.steps.querySelectorAll("button")].forEach((step, i) => {
-        if (i === index) step.setAttribute("aria-current", "step");
-        else step.removeAttribute("aria-current");
+        if (i !== index) {
+          step.removeAttribute("aria-current");
+          return;
+        }
+        step.setAttribute("aria-current", "step");
+        const top = step.offsetTop;
+        const bottom = top + step.offsetHeight;
+        if (top < this.steps.scrollTop) this.steps.scrollTop = top;
+        else if (bottom > this.steps.scrollTop + this.steps.clientHeight) this.steps.scrollTop = bottom - this.steps.clientHeight;
       });
       this.stage.render(frame.scene, frame.state, frame.title, frame.focus, animate && !reduced.matches, frame.duration);
       this.updateButton();
@@ -187,6 +212,8 @@
   const mainLinks = [...document.querySelectorAll("[data-reel]")];
   const guideLinks = [...document.querySelectorAll("[data-feature]")];
   const flow = document.querySelector("[data-flow]");
+  const seconds = Math.round(mainLinks.flatMap(link => reels[link.dataset.reel]).reduce((sum, cue) => sum + cue.duration, 0) / 1000);
+  document.querySelector("[data-flow-time]").textContent = `${Math.floor(seconds / 60)}:${pad(seconds % 60)}`;
   let playEntireFlow = false;
 
   function inView(screen) {
