@@ -22,6 +22,7 @@ const mnemoText = (() => {
     "打開協作台的 Harness 分頁，可複製交接資料或 CLI 提示。已接入的外部工具可透過 CLI 或 MCP 查詢同一座素材庫。": ["打开协作台的 Harness 页签，可复制交接数据或 CLI 提示。已接入的外部工具可通过 CLI 或 MCP 查询同一座素材库。", "Copy handoff data or CLI instructions from the Harness tab. Connected external tools can query the same local vault through the CLI or MCP."],
     "跳到主要內容": ["跳到主要内容", "Skip to main content"],
     "網站導覽": ["网站导航", "Site navigation"],
+    "本站仍在打磨，終版以實際發布為準。": ["本站仍在打磨，终版以实际发布为准。", "Site in progress. See the final release."],
     "操作展示": ["操作演示", "Demo"],
     "功能介紹": ["功能介绍", "Features"],
     "更新紀錄": ["更新记录", "Changelog"],
